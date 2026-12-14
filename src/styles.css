@@ -1,3 +1,31 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+:root
+{
+  --color-primario: #0f172a;
+  --color-secundario: #f59e0b;
+}
+
+.glass-panel
+{
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.glass-modal
+{
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 24px 48px -12px rgba(15, 23, 42, 0.16),
+    0 12px 28px -8px color-mix(in srgb, var(--color-primario) 22%, transparent);
+}
+
+.brand-shadow
+{
+  box-shadow: 0 10px 25px -6px color-mix(in srgb, var(--color-primario) 28%, transparent);
+}
