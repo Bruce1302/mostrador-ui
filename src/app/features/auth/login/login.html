@@ -1,0 +1,138 @@
+<section class="login-page relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-4 py-8 sm:px-8">
+  <div class="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
+
+    <!-- Columna izquierda -->
+    <div class="hidden items-center justify-center lg:col-span-6 lg:flex">
+      <img
+        ngSrc="/images/login-store.png"
+        width="520"
+        height="460"
+        priority
+        alt="Ilustración 3D de tienda virtual"
+        class="h-auto w-full max-w-md select-none drop-shadow-2xl"
+      />
+    </div>
+
+    <!-- Columna derecha -->
+    <div class="flex justify-center lg:col-span-6">
+      <div class="glass-modal w-full max-w-md rounded-[2rem] p-8 sm:p-10">
+
+        <!-- Badge superior circular con icono de tienda -->
+        <div class="mb-6 flex flex-col items-center text-center">
+          <div class="login-btn-gradient mb-4 flex size-16 items-center justify-center rounded-full text-white">
+            <ng-icon name="lucideStore" size="2rem" />
+          </div>
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            Iniciar Sesión
+          </h1>
+          <p class="mt-1.5 text-sm text-slate-500">
+            Ingresa tus credenciales para continuar
+          </p>
+        </div>
+
+        <!-- Formulario reactivo con Signal Forms -->
+        <form (submit)="onSubmit($event)" class="space-y-4" novalidate>
+
+          <!-- Campo Código de tienda -->
+          <div>
+            <div class="relative flex items-center">
+              <ng-icon
+                name="lucideStore"
+                class="pointer-events-none absolute left-4 size-4 text-slate-500"
+              />
+              <input
+                hlmInput
+                type="text"
+                [formField]="loginForm.codigoTienda"
+                placeholder="Código de tu tienda"
+                autocomplete="organization"
+                class="h-12 w-full rounded-full border-white/80 bg-white/90 pl-11 pr-4 text-sm text-slate-800 shadow-xs placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-blue-500/40"
+              />
+            </div>
+            @if (loginForm.codigoTienda().touched() && loginForm.codigoTienda().invalid()) {
+              <p class="mt-1 pl-4 text-xs text-red-500">
+                {{ loginForm.codigoTienda().errors()[0]?.message }}
+              </p>
+            }
+          </div>
+
+          <!-- Campo Usuario -->
+          <div>
+            <div class="relative flex items-center">
+              <ng-icon
+                name="lucideUser"
+                class="pointer-events-none absolute left-4 size-4 text-slate-500"
+              />
+              <input
+                hlmInput
+                type="text"
+                [formField]="loginForm.username"
+                placeholder="Usuario"
+                autocomplete="username"
+                class="h-12 w-full rounded-full border-white/80 bg-white/90 pl-11 pr-4 text-sm text-slate-800 shadow-xs placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-blue-500/40"
+              />
+            </div>
+            @if (loginForm.username().touched() && loginForm.username().invalid()) {
+              <p class="mt-1 pl-4 text-xs text-red-500">
+                {{ loginForm.username().errors()[0]?.message }}
+              </p>
+            }
+          </div>
+
+          <!-- Campo 3: Contraseña con toggle de ojo -->
+          <div>
+            <div class="relative flex items-center">
+              <ng-icon
+                name="lucideLock"
+                class="pointer-events-none absolute left-4 size-4 text-slate-500"
+              />
+              <input
+                hlmInput
+                [type]="mostrarPassword() ? 'text' : 'password'"
+                [formField]="loginForm.password"
+                placeholder="Contraseña"
+                autocomplete="current-password"
+                class="h-12 w-full rounded-full border-white/80 bg-white/90 pl-11 pr-11 text-sm text-slate-800 shadow-xs placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-blue-500/40"
+              />
+              <button
+                type="button"
+                (click)="togglePassword()"
+                [attr.aria-label]="mostrarPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                class="absolute right-3.5 flex size-8 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
+              >
+                <ng-icon [name]="mostrarPassword() ? 'lucideEyeOff' : 'lucideEye'" class="size-4" />
+              </button>
+            </div>
+            @if (loginForm.password().touched() && loginForm.password().invalid())
+            {
+              <p class="mt-1 pl-4 text-xs text-red-500">
+                {{ loginForm.password().errors()[0]?.message }}
+              </p>
+            }
+          </div>
+
+          <div class="pt-2">
+            <button
+              hlmBtn
+              type="submit"
+              [disabled]="loginForm().invalid() || cargando()"
+              class="login-btn-gradient h-12 w-full rounded-full text-sm font-semibold text-white transition-all disabled:opacity-60">
+              @if (cargando())
+              {
+                <ng-icon name="lucideLoaderCircle" class="size-4 animate-spin" />
+                <span>Ingresando...</span>
+              }
+              @else
+              {
+                <ng-icon name="lucideLogIn" class="size-4" />
+                <span>Ingresar</span>
+              }
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
