@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import 'tailwindcss';
 
 :root
@@ -14,18 +15,37 @@
   border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
-.glass-modal
-{
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+.glass-modal {
+  background: linear-gradient(
+    225deg,
+    rgb(255 255 255 / 0.58) 0%,
+    rgb(255 255 255 / 0.6) 100%
+  );
+  border: 3px solid #fff;
+  backdrop-filter: blur(40px) saturate(100%);
+  -webkit-backdrop-filter: blur(40px) saturate(100%);
   box-shadow:
-    0 24px 48px -12px rgba(15, 23, 42, 0.16),
-    0 12px 28px -8px color-mix(in srgb, var(--color-primario) 22%, transparent);
+    0 24px 48px -12px rgba(37, 99, 235, 0.16),
+    0 8px 24px -6px rgba(15, 23, 42, 0.08),
+    inset 0 10px 10px 5px rgb(255 255 255);
 }
 
 .brand-shadow
 {
   box-shadow: 0 10px 25px -6px color-mix(in srgb, var(--color-primario) 28%, transparent);
+}
+
+.error-enter {
+  animation: slideFadeIn .5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

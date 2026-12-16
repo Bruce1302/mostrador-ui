@@ -6,15 +6,15 @@ import { form, FormField, required } from '@angular/forms/signals';
 import { NgIcon } from '@ng-icons/core';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { NgOptimizedImage } from '@angular/common';
+import { HlmInputImports } from '@spartan-ng/helm/input';
 
 @Component({
-  imports: [NgIcon, HlmButton, FormField, NgOptimizedImage],
+  imports: [NgIcon, HlmButton, FormField, NgOptimizedImage, HlmInputImports],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
 })
 export class Login {
-
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 

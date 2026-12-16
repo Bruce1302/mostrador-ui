@@ -1,10 +1,27 @@
+*
+{
+  font-family: poppins, sans-serif;
+}
+
 .login-page
 {
   background-color: #f4f7fe;
-  background-image: url('/images/login-bg.svg');
+  background-image: url('/images/background-login.svg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+.login-btn, .badge-principal, campo-form
+{
+  transition: all .2s ease-in-out;
+}
+
+.campo-form:focus
+{
+  box-shadow: 0 0 8px #5f98f1;
+  outline: none;
+  transition: all .3s ease-in-out;
 }
 
 .login-btn-gradient
@@ -17,4 +34,14 @@
 {
   filter: brightness(1.06);
   transform: translateY(-1px);
+}
+
+.store-mirror {
+  -webkit-box-reflect: below -300px linear-gradient(
+    to bottom,
+    transparent 55%,
+    rgb(255 255 255 / 0.8) 100%
+
+  );
+
 }

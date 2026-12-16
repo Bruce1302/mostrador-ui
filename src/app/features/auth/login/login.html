@@ -1,26 +1,26 @@
-<section class="login-page relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-4 py-8 sm:px-8">
-  <div class="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
+<section class="login-page relative flex min-h-dvh w-full items-center justify-center px-4 py-8 sm:px-8">
+  <div class="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
 
     <!-- Columna izquierda -->
     <div class="hidden items-center justify-center lg:col-span-6 lg:flex">
       <img
         ngSrc="/images/login-store.png"
-        width="520"
-        height="460"
+        width="2048"
+        height="2048"
         priority
         alt="Ilustración 3D de tienda virtual"
-        class="h-auto w-full max-w-md select-none drop-shadow-2xl"
+        class="store-mirror h-auto w-full max-w-2xl select-none drop-shadow-2xl"
       />
     </div>
 
     <!-- Columna derecha -->
-    <div class="flex justify-center lg:col-span-6">
-      <div class="glass-modal w-full max-w-md rounded-[2rem] p-8 sm:p-10">
+    <div class="flex justify-center  h-auto w-full lg:col-span-6" >
+      <div class="glass-modal w-full max-w-lg rounded-[4rem] p-8 sm:p-10">
 
         <!-- Badge superior circular con icono de tienda -->
         <div class="mb-6 flex flex-col items-center text-center">
-          <div class="login-btn-gradient mb-4 flex size-16 items-center justify-center rounded-full text-white">
-            <ng-icon name="lucideStore" size="2rem" />
+          <div class="badge-principal login-btn-gradient mb-4 flex size-26 items-center justify-center rounded-full text-white">
+            <ng-icon name="lucideStore" size="4rem" />
           </div>
           <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Iniciar Sesión
@@ -31,7 +31,7 @@
         </div>
 
         <!-- Formulario reactivo con Signal Forms -->
-        <form (submit)="onSubmit($event)" class="space-y-4" novalidate>
+        <form (submit)="onSubmit($event)" class="space-y-7" novalidate>
 
           <!-- Campo Código de tienda -->
           <div>
@@ -46,14 +46,26 @@
                 [formField]="loginForm.codigoTienda"
                 placeholder="Código de tu tienda"
                 autocomplete="organization"
-                class="h-12 w-full rounded-full border-white/80 bg-white/90 pl-11 pr-4 text-sm text-slate-800 shadow-xs placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-blue-500/40"
+                class="campo-form h-12 w-full rounded-xl border-white/80 bg-white/75 pl-11 pr-4 text-sm shadow-xs shadow-gray-200 placeholder:text-slate-400 "
               />
             </div>
-            @if (loginForm.codigoTienda().touched() && loginForm.codigoTienda().invalid()) {
-              <p class="mt-1 pl-4 text-xs text-red-500">
-                {{ loginForm.codigoTienda().errors()[0]?.message }}
-              </p>
-            }
+            @let errorTienda = loginForm.codigoTienda().touched() && loginForm.codigoTienda().invalid();
+
+            <div
+              class="grid transition-all duration-300 ease-out"
+              [class.grid-rows-[1fr]]="errorTienda"
+              [class.mt-2]="errorTienda"
+              [class.opacity-100]="errorTienda"
+              [class.grid-rows-[0fr]]="!errorTienda"
+              [class.mt-0]="!errorTienda"
+              [class.opacity-0]="!errorTienda"
+            >
+              <div class="overflow-hidden">
+                <p class="pl-4 text-xs text-red-700">
+                  {{ loginForm.codigoTienda().errors()[0]?.message }}
+                </p>
+              </div>
+            </div>
           </div>
 
           <!-- Campo Usuario -->
@@ -69,17 +81,29 @@
                 [formField]="loginForm.username"
                 placeholder="Usuario"
                 autocomplete="username"
-                class="h-12 w-full rounded-full border-white/80 bg-white/90 pl-11 pr-4 text-sm text-slate-800 shadow-xs placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-blue-500/40"
+                class="campo-form h-12 w-full rounded-xl border-white/80 bg-white/75 pl-11 pr-4 text-sm shadow-xs shadow-gray-200 placeholder:text-slate-400"
               />
             </div>
-            @if (loginForm.username().touched() && loginForm.username().invalid()) {
-              <p class="mt-1 pl-4 text-xs text-red-500">
-                {{ loginForm.username().errors()[0]?.message }}
-              </p>
-            }
+            @let errorUsername = loginForm.username().touched() && loginForm.username().invalid();
+
+            <div
+              class="grid transition-all duration-300 ease-out"
+              [class.grid-rows-[1fr]]="errorUsername"
+              [class.mt-2]="errorUsername"
+              [class.opacity-100]="errorUsername"
+              [class.grid-rows-[0fr]]="!errorUsername"
+              [class.mt-0]="!errorUsername"
+              [class.opacity-0]="!errorUsername"
+            >
+              <div class="overflow-hidden">
+                <p class="pl-4 text-xs text-red-700">
+                  {{ loginForm.username().errors()[0]?.message }}
+                </p>
+              </div>
+            </div>
           </div>
 
-          <!-- Campo 3: Contraseña con toggle de ojo -->
+          <!-- Campo Contraseña -->
           <div>
             <div class="relative flex items-center">
               <ng-icon
@@ -92,7 +116,7 @@
                 [formField]="loginForm.password"
                 placeholder="Contraseña"
                 autocomplete="current-password"
-                class="h-12 w-full rounded-full border-white/80 bg-white/90 pl-11 pr-11 text-sm text-slate-800 shadow-xs placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-blue-500/40"
+                class="campo-form h-12 w-full rounded-xl border-white/80 bg-white/75 pl-11 pr-11 text-sm shadow-xs shadow-gray-200 placeholder:text-slate-400"
               />
               <button
                 type="button"
@@ -103,12 +127,23 @@
                 <ng-icon [name]="mostrarPassword() ? 'lucideEyeOff' : 'lucideEye'" class="size-4" />
               </button>
             </div>
-            @if (loginForm.password().touched() && loginForm.password().invalid())
-            {
-              <p class="mt-1 pl-4 text-xs text-red-500">
-                {{ loginForm.password().errors()[0]?.message }}
-              </p>
-            }
+            @let errorPassword = loginForm.password().touched() && loginForm.password().invalid();
+
+            <div
+              class="grid transition-all duration-300 ease-out"
+              [class.grid-rows-[1fr]]="errorPassword"
+              [class.mt-2]="errorPassword"
+              [class.opacity-100]="errorPassword"
+              [class.grid-rows-[0fr]]="!errorPassword"
+              [class.mt-0]="!errorPassword"
+              [class.opacity-0]="!errorPassword"
+            >
+              <div class="overflow-hidden">
+                <p class="pl-4 text-xs text-red-700">
+                  {{ loginForm.password().errors()[0]?.message }}
+                </p>
+              </div>
+            </div>
           </div>
 
           <div class="pt-2">
@@ -116,7 +151,7 @@
               hlmBtn
               type="submit"
               [disabled]="loginForm().invalid() || cargando()"
-              class="login-btn-gradient h-12 w-full rounded-full text-sm font-semibold text-white transition-all disabled:opacity-60">
+              class="login-btn login-btn-gradient mx-auto flex items-center gap-2 h-12 w-2xs rounded-2xl text-sm font-semibold text-white transition-all disabled:opacity-60 cursor-pointer">
               @if (cargando())
               {
                 <ng-icon name="lucideLoaderCircle" class="size-4 animate-spin" />
@@ -124,7 +159,7 @@
               }
               @else
               {
-                <ng-icon name="lucideLogIn" class="size-4" />
+                <ng-icon name="lucideLogIn" class="size-6!" />
                 <span>Ingresar</span>
               }
             </button>
