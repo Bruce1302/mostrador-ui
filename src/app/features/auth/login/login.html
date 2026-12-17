@@ -151,7 +151,7 @@
               hlmBtn
               type="submit"
               [disabled]="loginForm().invalid() || cargando()"
-              class="login-btn login-btn-gradient mx-auto flex items-center gap-2 h-12 w-2xs rounded-2xl text-sm font-semibold text-white transition-all disabled:opacity-60 cursor-pointer">
+              class="login-btn login-btn-gradient mx-auto flex items-center gap-2 h-12 w-full max-w-2xs rounded-2xl text-sm font-semibold text-white transition-all disabled:opacity-60 cursor-pointer">
               @if (cargando())
               {
                 <ng-icon name="lucideLoaderCircle" class="size-4 animate-spin" />

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { guestGuard } from './core/guards/guest-guard';
+import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
   // Redirección inicial por defecto hacia el login del panel
@@ -17,14 +18,21 @@ export const routes: Routes = [
   },
 
   // Zona privada de la tienda (protegida con JWT)
+  {
+    path: 'dashboard',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/dashboard/layout/dashboard-layout/dashboard-layout').then((m) => m.DashboardLayout),
+  },
+
   /*
   {
     path: 'dashboard',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/dashboard/layout/layout').then((m) => m.Layout),
+      import('./features/dashboard/layout/dashboard-layout').then((m) => m.Layout),
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'productos' },
+      { path: '', pathMatch: 'full', redirectTo: 'productos' },/*
       {
         path: 'productos',
         loadComponent: () =>
@@ -63,5 +71,4 @@ export const routes: Routes = [
     path: '**',
     redirectTo: 'dashboard/login',
   },
-
 ];
