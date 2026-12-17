@@ -1,0 +1,40 @@
+<search class="toolbar-container" aria-label="Buscar productos">
+  <div class="search-wrapper">
+    <ng-icon name="lucideSearch" class="search-icon text-slate-400" />
+
+    <input
+      hlmInput
+      type="search"
+      [value]="termino()"
+      (input)="onInput($event)"
+      placeholder="Buscar producto..."
+      class="search-input bg-white/80"
+    />
+
+    @if (termino()) {
+      <button
+        type="button"
+        (click)="limpiarBusqueda()"
+        aria-label="Limpiar búsqueda"
+        class="clear-btn text-slate-400 hover:text-slate-700"
+      >
+        <ng-icon name="lucideX" />
+      </button>
+    }
+  </div>
+
+  <button
+    hlmBtn
+    variant="outline"
+    type="button"
+    (click)="abrirFiltros.emit()"
+    class="filter-btn bg-white/80"
+  >
+    <ng-icon name="lucideSlidersHorizontal" />
+    <span class="filter-label">Filtros</span>
+
+    @if (filtrosActivos() > 0) {
+      <span class="filter-badge">{{ filtrosActivos() }}</span>
+    }
+  </button>
+</search>

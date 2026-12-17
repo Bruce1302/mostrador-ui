@@ -4,9 +4,10 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { TiendaService } from '../../../../core/services/tienda-service';
 import { AuthService } from '../../../../core/services/auth-service';
 import { toast } from '@spartan-ng/brain/sonner';
+import { BuscadorToolbar } from '../../components/buscador-toolbar/buscador-toolbar';
 
 @Component({
-  imports: [RouterOutlet, HlmButton],
+  imports: [RouterOutlet, HlmButton, BuscadorToolbar],
   selector: 'app-dashboard-layout',
   styleUrl: './dashboard-layout.css',
   templateUrl: './dashboard-layout.html',
@@ -18,13 +19,11 @@ export class DashboardLayout implements OnInit {
 
   readonly tienda = this.tiendaService.tienda;
 
-  ngOnInit(): void
-  {
+  ngOnInit(): void {
     this.tiendaService.obtenerMiTienda().subscribe();
   }
 
-  copiarLinkTienda(): void
-  {
+  copiarLinkTienda(): void {
     const slug = this.tienda()?.slug;
     if (!slug) return;
 
@@ -34,17 +33,23 @@ export class DashboardLayout implements OnInit {
     });
   }
 
-  verVitrina(): void
-  {
+  verVitrina(): void {
     const slug = this.tienda()?.slug;
     if (!slug) return;
     window.open(`/${slug}`, '_blank');
   }
 
-  cerrarSesion(): void
-  {
+  cerrarSesion(): void {
     this.tiendaService.limpiarEstado();
     this.authService.logout();
     this.router.navigate(['/dashboard/login']);
+  }
+
+  onBuscar(termino: string): void {
+    console.log('Buscando:', termino);
+  }
+
+  onAbrirFiltros(): void {
+    console.log('Abrir modal de filtros');
   }
 }

@@ -2,7 +2,11 @@
   <div class="area-logo">Logo</div>
 
   <header class="area-search">
-    Buscador + Filtros
+    <app-buscador-toolbar
+      [filtrosActivos]="0"
+      (buscarChange)="onBuscar($event)"
+      (abrirFiltros)="onAbrirFiltros()"
+    />
   </header>
 
   <aside class="area-categories" aria-label="Categorías de la tienda">
