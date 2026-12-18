@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://api.tudominio.com', //url de ejemplo
+  apiUrl: 'http://localhost:8080',
 };
