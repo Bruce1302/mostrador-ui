@@ -1,0 +1,68 @@
+<section class="panel-container" aria-label="Categorías">
+  <h2 class="panel-title text-xs font-semibold uppercase tracking-wide text-slate-500">
+    Categorías
+  </h2>
+
+  <ul class="categorias-list">
+    <li class="categoria-item">
+      <button
+        type="button"
+        class="categoria-btn"
+        [class.categoria-activa]="categoriaActivaId() === null"
+        (click)="seleccionarCategoria.emit(null)"
+      >
+        <span class="categoria-nombre">Todas</span>
+      </button>
+    </li>
+
+    @for (categoria of categorias(); track categoria.id) {
+      <li class="categoria-item" [class.item-activo]="categoriaActivaId() === categoria.id">
+        <button
+          type="button"
+          class="categoria-btn"
+          [class.categoria-activa]="categoriaActivaId() === categoria.id"
+          (click)="seleccionarCategoria.emit(categoria.id)"
+        >
+          <span class="categoria-nombre">{{ categoria.nombre }}</span>
+        </button>
+
+        <div class="categoria-acciones">
+          <button
+            type="button"
+            class="accion-icon-btn text-slate-500 hover:text-slate-900"
+            aria-label="Editar categoría"
+            (click)="onEditar($event, categoria)"
+          >
+            <ng-icon name="lucidePencil" />
+          </button>
+
+          <button
+            type="button"
+            class="accion-icon-btn text-slate-500 hover:text-red-600"
+            aria-label="Eliminar categoría"
+            (click)="onEliminar($event, categoria)"
+          >
+            <ng-icon name="lucideTrash2" />
+          </button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty-state text-xs text-slate-400">
+        Sin categorías aún
+      </li>
+    }
+  </ul>
+
+  <div class="panel-footer">
+    <button
+      hlmBtn
+      variant="outline"
+      type="button"
+      class="agregar-btn bg-white/80"
+      (click)="agregarCategoria.emit()"
+    >
+      <ng-icon name="lucidePlus" />
+      <span class="agregar-label">Agregar categoría</span>
+    </button>
+  </div>
+</section>

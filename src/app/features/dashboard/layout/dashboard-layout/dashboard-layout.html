@@ -10,7 +10,14 @@
   </header>
 
   <aside class="area-categories" aria-label="Categorías de la tienda">
-    Categorías
+    <app-categorias-panel
+      [categorias]="categorias()"
+      [categoriaActivaId]="categoriaActivaId()"
+      (seleccionarCategoria)="onSeleccionarCategoria($event)"
+      (agregarCategoria)="onAgregarCategoria()"
+      (editarCategoria)="onEditarCategoria($event)"
+      (eliminarCategoria)="onEliminarCategoria($event)"
+    />
   </aside>
 
   <nav class="area-actions" aria-label="Opciones del panel">

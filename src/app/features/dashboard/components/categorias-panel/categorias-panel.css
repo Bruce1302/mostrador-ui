@@ -1,0 +1,187 @@
+:host
+{
+  display: block;
+  height: 100%;
+}
+
+.panel-container
+{
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 0.75rem;
+}
+
+.panel-title
+{
+  margin: 0;
+  padding: 0 0.25rem;
+}
+
+.categorias-list
+{
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.categoria-item
+{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  border-radius: 0.65rem;
+  padding: 0.25rem 0.35rem;
+}
+
+.categoria-item.item-activo
+{
+  background-color: color-mix(in srgb, var(--color-primario, #0f172a) 10%, transparent);
+}
+
+.categoria-btn
+{
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.5rem;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 0.875rem;
+  color: #334155;
+  cursor: pointer;
+  border-radius: 0.5rem;
+}
+
+.categoria-btn.categoria-activa
+{
+  font-weight: 600;
+  color: var(--color-primario, #0f172a);
+}
+
+.categoria-nombre
+{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.categoria-acciones
+{
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.accion-icon-btn
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: none;
+  background: transparent;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.empty-state
+{
+  padding: 0.5rem;
+}
+
+.panel-footer
+{
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.agregar-btn
+{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.75rem;
+}
+
+/* ===== Versión Móvil: fila horizontal deslizable ===== */
+@media (max-width: 768px)
+{
+  :host
+  {
+    height: auto;
+  }
+
+  .panel-container
+  {
+    flex-direction: row;
+    align-items: center;
+    height: auto;
+    gap: 0.5rem;
+  }
+
+  .panel-title
+  {
+    display: none;
+  }
+
+  .categorias-list
+  {
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 0.4rem;
+    padding-bottom: 0.15rem;
+  }
+
+  .categoria-item
+  {
+    flex-shrink: 0;
+    border: 1px solid #cbd5e1;
+    background-color: rgba(255, 255, 255, 0.75);
+    padding: 0.15rem 0.45rem;
+  }
+
+  .categoria-btn
+  {
+    padding: 0.3rem 0.35rem;
+  }
+
+  .categoria-acciones
+  {
+    display: none;
+  }
+
+  .panel-footer
+  {
+    margin-top: 0;
+    padding-top: 0;
+    flex-shrink: 0;
+  }
+
+  .agregar-label
+  {
+    display: none;
+  }
+
+  .agregar-btn
+  {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+  }
+}
