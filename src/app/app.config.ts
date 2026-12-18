@@ -6,13 +6,23 @@ import { authInterceptor } from './core/interceptors/auth-interceptor';
 import { errorInterceptor } from './core/interceptors/error-interceptor';
 import { provideNgIconsConfig, provideIcons } from '@ng-icons/core';
 import {
+  lucideExternalLink,
   lucideEye,
   lucideEyeOff,
+  lucideLink,
   lucideLoaderCircle,
   lucideLock,
   lucideLogIn,
+  lucideLogOut,
+  lucidePencil,
+  lucidePlus,
+  lucideSearch,
+  lucideSettings,
+  lucideSlidersHorizontal,
   lucideStore,
+  lucideTrash2,
   lucideUser,
+  lucideX,
 } from '@ng-icons/lucide';
 
 export const appConfig: ApplicationConfig = {
@@ -24,13 +34,23 @@ export const appConfig: ApplicationConfig = {
       size: '1.25rem',
     }),
     provideIcons({
-      lucideStore,
-      lucideUser,
-      lucideLock,
       lucideEye,
       lucideEyeOff,
-      lucideLogIn,
+      lucideExternalLink,
+      lucideLink,
       lucideLoaderCircle,
+      lucideLock,
+      lucideLogIn,
+      lucideLogOut,
+      lucidePencil,
+      lucidePlus,
+      lucideSearch,
+      lucideSettings,
+      lucideSlidersHorizontal,
+      lucideStore,
+      lucideTrash2,
+      lucideUser,
+      lucideX,
     }),
   ],
 };

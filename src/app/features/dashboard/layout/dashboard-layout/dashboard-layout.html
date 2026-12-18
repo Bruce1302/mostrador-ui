@@ -21,7 +21,13 @@
   </aside>
 
   <nav class="area-actions" aria-label="Opciones del panel">
-    Opciones (iconos)
+    <app-opciones-bar
+      (crearProducto)="onCrearProducto()"
+      (copiarLink)="copiarLinkTienda()"
+      (verVitrina)="verVitrina()"
+      (abrirPerfil)="onAbrirPerfil()"
+      (cerrarSesion)="cerrarSesion()"
+    />
   </nav>
 
   <main class="area-main">

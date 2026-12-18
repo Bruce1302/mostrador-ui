@@ -8,9 +8,10 @@ import { BuscadorToolbar } from '../../components/buscador-toolbar/buscador-tool
 import { CategoriaService } from '../../../../core/services/categoria-service';
 import { Categoria } from '../../../../core/models/categoria.model';
 import { CategoriasPanel } from '../../components/categorias-panel/categorias-panel';
+import { OpcionesBar } from '../../components/opciones-bar/opciones-bar';
 
 @Component({
-  imports: [RouterOutlet, HlmButton, BuscadorToolbar, CategoriasPanel],
+  imports: [RouterOutlet, HlmButton, BuscadorToolbar, CategoriasPanel, OpcionesBar],
   selector: 'app-dashboard-layout',
   styleUrl: './dashboard-layout.css',
   templateUrl: './dashboard-layout.html',
@@ -75,5 +76,13 @@ export class DashboardLayout implements OnInit {
 
   onEliminarCategoria(categoria: Categoria): void {
     console.log('Eliminar categoría:', categoria);
+  }
+
+  onCrearProducto(): void {
+    console.log('Abrir modal crear producto');
+  }
+
+  onAbrirPerfil(): void {
+    console.log('Abrir modal perfil / configuración de tienda');
   }
 }

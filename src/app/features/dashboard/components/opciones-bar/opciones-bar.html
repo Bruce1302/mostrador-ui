@@ -1,0 +1,26 @@
+<div class="opciones-container">
+  <button type="button" class="action-item" (click)="crearProducto.emit()">
+    <ng-icon name="lucidePlus" class="action-icon" />
+    <span class="action-label">Crear</span>
+  </button>
+
+  <button type="button" class="action-item" (click)="copiarLink.emit()">
+    <ng-icon name="lucideLink" class="action-icon" />
+    <span class="action-label">Copiar link</span>
+  </button>
+
+  <button type="button" class="action-item" (click)="verVitrina.emit()">
+    <ng-icon name="lucideExternalLink" class="action-icon" />
+    <span class="action-label">Vitrina</span>
+  </button>
+
+  <button type="button" class="action-item" (click)="abrirPerfil.emit()">
+    <ng-icon name="lucideSettings" class="action-icon" />
+    <span class="action-label">Perfil</span>
+  </button>
+
+  <button type="button" class="action-item action-logout" (click)="cerrarSesion.emit()">
+    <ng-icon name="lucideLogOut" class="action-icon" />
+    <span class="action-label">Salir</span>
+  </button>
+</div>
