@@ -1,6 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
-import { HlmButton } from '@spartan-ng/helm/button';
+import { Router } from '@angular/router';
 import { TiendaService } from '../../../../core/services/tienda-service';
 import { AuthService } from '../../../../core/services/auth-service';
 import { toast } from '@spartan-ng/brain/sonner';
@@ -9,9 +8,12 @@ import { CategoriaService } from '../../../../core/services/categoria-service';
 import { Categoria } from '../../../../core/models/categoria.model';
 import { CategoriasPanel } from '../../components/categorias-panel/categorias-panel';
 import { OpcionesBar } from '../../components/opciones-bar/opciones-bar';
+import { ProductosGrid } from '../../components/productos-grid/productos-grid';
+import { ProductoService } from '../../../../core/services/producto-service';
+import { Producto } from '../../../../core/models/producto.model';
 
 @Component({
-  imports: [RouterOutlet, HlmButton, BuscadorToolbar, CategoriasPanel, OpcionesBar],
+  imports: [BuscadorToolbar, CategoriasPanel, OpcionesBar, ProductosGrid],
   selector: 'app-dashboard-layout',
   styleUrl: './dashboard-layout.css',
   templateUrl: './dashboard-layout.html',
@@ -20,19 +22,28 @@ export class DashboardLayout implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly tiendaService = inject(TiendaService);
   private readonly categoriaService = inject(CategoriaService);
+  private readonly productoService = inject(ProductoService);
   private readonly router = inject(Router);
 
   readonly categorias = this.categoriaService.categorias;
   readonly categoriaActivaId = signal<string | null>(null);
 
-  readonly tienda = this.tiendaService.tienda;
+  readonly productos = this.productoService.productos;
+  readonly paginacion = this.productoService.paginacion;
+  readonly cargandoProductos = signal<boolean>(false);
 
-  ngOnInit(): void {
+  readonly tienda = this.tiendaService.tienda;
+  readonly terminoBusqueda = signal<string>('');
+
+  ngOnInit(): void
+  {
     this.tiendaService.obtenerMiTienda().subscribe();
     this.categoriaService.listarCategorias().subscribe();
+    this.cargarProductos(0);
   }
 
-  copiarLinkTienda(): void {
+  copiarLinkTienda(): void
+  {
     const slug = this.tienda()?.slug;
     if (!slug) return;
 
@@ -42,47 +53,100 @@ export class DashboardLayout implements OnInit {
     });
   }
 
-  verVitrina(): void {
+  verVitrina(): void
+  {
     const slug = this.tienda()?.slug;
     if (!slug) return;
     window.open(`/${slug}`, '_blank');
   }
 
-  cerrarSesion(): void {
+  cerrarSesion(): void
+  {
     this.tiendaService.limpiarEstado();
     this.authService.logout();
     this.router.navigate(['/dashboard/login']);
   }
 
-  onBuscar(termino: string): void {
+  onBuscar(termino: string): void
+  {
     console.log('Buscando:', termino);
   }
 
-  onAbrirFiltros(): void {
+  onAbrirFiltros(): void
+  {
     console.log('Abrir modal de filtros');
   }
-  onSeleccionarCategoria(id: string | null): void {
+
+  onSeleccionarCategoria(id: string | null): void
+  {
     this.categoriaActivaId.set(id);
     console.log('Categoría seleccionada:', id);
   }
 
-  onAgregarCategoria(): void {
+  onAgregarCategoria(): void
+  {
     console.log('Abrir modal crear categoría');
   }
 
-  onEditarCategoria(categoria: Categoria): void {
+  onEditarCategoria(categoria: Categoria): void
+  {
     console.log('Abrir modal editar categoría:', categoria);
   }
 
-  onEliminarCategoria(categoria: Categoria): void {
+  onEliminarCategoria(categoria: Categoria): void
+  {
     console.log('Eliminar categoría:', categoria);
   }
 
-  onCrearProducto(): void {
+  onCrearProducto(): void
+  {
     console.log('Abrir modal crear producto');
   }
 
-  onAbrirPerfil(): void {
+  onAbrirPerfil(): void
+  {
     console.log('Abrir modal perfil / configuración de tienda');
+  }
+
+  cargarProductos(page = 0): void
+  {
+    this.cargandoProductos.set(true);
+    this.productoService
+      .listarProductos({
+        categoriaId: this.categoriaActivaId(),
+        buscar: this.terminoBusqueda(),
+        page,
+        size: 20,
+      })
+      .subscribe({
+        next: () => this.cargandoProductos.set(false),
+        error: () => this.cargandoProductos.set(false),
+      });
+  }
+
+  onToggleDisponible(evento: { producto: Producto; valor: boolean }): void
+  {
+    console.log('Toggle disponible:', evento);
+    this.productoService.cambiarDisponibilidad(evento.producto.id, evento.valor).subscribe();
+  }
+
+  onToggleDestacado(evento: { producto: Producto; valor: boolean }): void
+  {
+    this.productoService.cambiarDestacado(evento.producto.id, evento.valor).subscribe();
+  }
+
+  onEditarProducto(producto: Producto): void
+  {
+    console.log('Abrir modal editar producto:', producto);
+  }
+
+  onEliminarProducto(producto: Producto): void
+  {
+    this.productoService.eliminarProducto(producto.id).subscribe();
+  }
+
+  onCambiarPagina(pagina: number): void
+  {
+    this.cargarProductos(pagina);
   }
 }

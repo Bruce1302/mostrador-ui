@@ -24,7 +24,8 @@
       "@spartan-ng/helm/sonner": ["./src/app/shared/ui/sonner/src/index.ts"],
       "@spartan-ng/helm/switch": ["./src/app/shared/ui/switch/src/index.ts"],
       "@spartan-ng/helm/textarea": ["./src/app/shared/ui/textarea/src/index.ts"],
-      "@spartan-ng/helm/utils": ["./src/app/shared/ui/utils/src/index.ts"]
+      "@spartan-ng/helm/utils": ["./src/app/shared/ui/utils/src/index.ts"],
+      "@spartan-ng/helm/pagination": ["./src/app/shared/ui/pagination/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

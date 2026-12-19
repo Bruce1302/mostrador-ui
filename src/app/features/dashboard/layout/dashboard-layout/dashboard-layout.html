@@ -31,6 +31,15 @@
   </nav>
 
   <main class="area-main">
-    Grilla de Productos + Paginación
+    <app-productos-grid
+      [productos]="productos()"
+      [paginacion]="paginacion()"
+      [cargando]="cargandoProductos()"
+      (toggleDisponible)="onToggleDisponible($event)"
+      (toggleDestacado)="onToggleDestacado($event)"
+      (editarProducto)="onEditarProducto($event)"
+      (eliminarProducto)="onEliminarProducto($event)"
+      (cambiarPagina)="onCambiarPagina($event)"
+    />
   </main>
 </div>

@@ -1,0 +1,152 @@
+<section class="grid-wrapper" aria-label="Lista de productos">
+  @if (cargando())
+  {
+    <div class="estado-box text-sm text-slate-500">
+      Cargando productos...
+    </div>
+  }
+  @else
+  {
+    <div class="productos-grid">
+      @for (producto of productos(); track producto.id) {
+        <article class="producto-card bg-white/80">
+          <!-- Imagen -->
+          <div class="card-media">
+            @if (producto.imagenes.length > 0) {
+              <img
+                [src]="producto.imagenes[0]"
+                [alt]="producto.nombre"
+                class="card-img"
+                loading="lazy"
+              />
+            } @else {
+              <div class="card-img-placeholder text-xs text-slate-400">
+                Sin imagen
+              </div>
+            }
+          </div>
+
+          <!-- Datos básicos -->
+          <div class="card-body">
+            <div class="card-header">
+              <h3 class="card-title text-sm font-semibold text-slate-800">
+                {{ producto.nombre }}
+              </h3>
+              <span class="card-price text-sm font-bold text-slate-900">
+                {{ producto.precio | currency: 'PEN' : 'symbol' : '1.2-2' }}
+              </span>
+            </div>
+
+            @if (producto.categoriaNombre) {
+              <span class="card-categoria text-xs text-slate-500">
+                {{ producto.categoriaNombre }}
+              </span>
+            }
+
+            <!-- Switches rápidos -->
+            <div class="card-toggles">
+              <label class="toggle-row text-xs text-slate-700" hlmLabel>
+                <span>Disponible</span>
+                <hlm-switch
+                  class="bg-slate-300 data-[state=checked]:bg-slate-900"
+                  [checked]="producto.disponible"
+                  (checkedChange)="toggleDisponible.emit({ producto, valor: $event })"
+                />
+              </label>
+
+              <label class="toggle-row text-xs text-slate-700" hlmLabel>
+                <span>Destacado</span>
+                <hlm-switch
+                  class="bg-slate-300 data-[state=checked]:bg-slate-900"
+                  [checked]="producto.destacado"
+                  (checkedChange)="toggleDestacado.emit({ producto, valor: $event })"
+                />
+              </label>
+            </div>
+          </div>
+
+          <!-- Acciones -->
+          <div class="card-actions">
+            <button
+              hlmBtn
+              variant="outline"
+              size="sm"
+              type="button"
+              class="flex-1"
+              (click)="editarProducto.emit(producto)"
+            >
+              <ng-icon name="lucidePencil" class="!size-4" />
+              <span>Editar</span>
+            </button>
+
+            <button
+              hlmBtn
+              variant="outline"
+              size="sm"
+              type="button"
+              class="text-red-600 hover:text-red-700"
+              aria-label="Eliminar producto"
+              (click)="eliminarProducto.emit(producto)"
+            >
+              <ng-icon name="lucideTrash2" class="!size-4" />
+            </button>
+          </div>
+        </article>
+      } @empty {
+        <div class="estado-box empty-grid text-sm text-slate-500">
+          No hay productos para mostrar todavía.
+        </div>
+      }
+    </div>
+
+    <!-- Paginación -->
+    @if (paginacion(); as page) {
+      @if (page.totalPages > 1) {
+        <nav hlmPagination aria-label="Paginación de productos" class="py-2">
+          <ul hlmPaginationContent>
+            <li hlmPaginationItem>
+              <hlm-pagination-previous
+                iconOnly="true"
+                class="cursor-pointer"
+                [class.pointer-events-none]="page.number === 0"
+                [class.opacity-50]="page.number === 0"
+                (click)="irAPagina(page.number - 1, $event)"
+              />
+            </li>
+
+            @for (item of paginas(); track $index) {
+              @if (item === 'ellipsis') {
+                <li hlmPaginationItem>
+                  <hlm-pagination-ellipsis />
+                </li>
+              } @else {
+                <li hlmPaginationItem>
+                  <button
+                    hlmPaginationLink
+                    type="button"
+                    class="cursor-pointer"
+                    [link]="undefined"
+                    [isActive]="page.number === item"
+                    (click)="irAPagina(item, $event)"
+                  >
+                    {{ item + 1 }}
+                  </button>
+                </li>
+              }
+            }
+
+            <li hlmPaginationItem>
+              <hlm-pagination-next
+                iconOnly="true"
+                class="cursor-pointer"
+                [class.pointer-events-none]="page.number >= page.totalPages - 1"
+                [class.opacity-50]="page.number >= page.totalPages - 1"
+                (click)="irAPagina(page.number + 1, $event)"
+              />
+            </li>
+          </ul>
+        </nav>
+      }
+    }
+  }
+</section>
