@@ -18,6 +18,7 @@ export class CategoriasPanel {
   readonly editarCategoria = output<Categoria>();
   readonly eliminarCategoria = output<Categoria>();
 
+
   onEditar(evento: Event, categoria: Categoria): void
   {
     evento.stopPropagation();

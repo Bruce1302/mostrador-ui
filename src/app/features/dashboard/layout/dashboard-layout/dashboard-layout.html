@@ -43,3 +43,13 @@
     />
   </main>
 </div>
+
+@if (modalCategoriaAbierto())
+{
+  <app-categoria-form-modal
+    [categoriaEditar]="categoriaSeleccionada()"
+    [guardando]="guardandoCategoria()"
+    (cerrar)="cerrarModalCategoria()"
+    (guardar)="guardarCategoria($event)"
+  />
+}

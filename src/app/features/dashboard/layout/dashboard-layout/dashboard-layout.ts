@@ -5,15 +5,16 @@ import { AuthService } from '../../../../core/services/auth-service';
 import { toast } from '@spartan-ng/brain/sonner';
 import { BuscadorToolbar } from '../../components/buscador-toolbar/buscador-toolbar';
 import { CategoriaService } from '../../../../core/services/categoria-service';
-import { Categoria } from '../../../../core/models/categoria.model';
+import { Categoria, CategoriaRequest } from '../../../../core/models/categoria.model';
 import { CategoriasPanel } from '../../components/categorias-panel/categorias-panel';
 import { OpcionesBar } from '../../components/opciones-bar/opciones-bar';
 import { ProductosGrid } from '../../components/productos-grid/productos-grid';
 import { ProductoService } from '../../../../core/services/producto-service';
 import { Producto } from '../../../../core/models/producto.model';
+import { CategoriaFormModal } from '../../components/categoria-form-modal/categoria-form-modal';
 
 @Component({
-  imports: [BuscadorToolbar, CategoriasPanel, OpcionesBar, ProductosGrid],
+  imports: [BuscadorToolbar, CategoriasPanel, OpcionesBar, ProductosGrid, CategoriaFormModal],
   selector: 'app-dashboard-layout',
   styleUrl: './dashboard-layout.css',
   templateUrl: './dashboard-layout.html',
@@ -35,15 +36,17 @@ export class DashboardLayout implements OnInit {
   readonly tienda = this.tiendaService.tienda;
   readonly terminoBusqueda = signal<string>('');
 
-  ngOnInit(): void
-  {
+  readonly modalCategoriaAbierto = signal<boolean>(false);
+  readonly categoriaSeleccionada = signal<Categoria | null>(null);
+  readonly guardandoCategoria = signal<boolean>(false);
+
+  ngOnInit(): void {
     this.tiendaService.obtenerMiTienda().subscribe();
     this.categoriaService.listarCategorias().subscribe();
     this.cargarProductos(0);
   }
 
-  copiarLinkTienda(): void
-  {
+  copiarLinkTienda(): void {
     const slug = this.tienda()?.slug;
     if (!slug) return;
 
@@ -53,63 +56,81 @@ export class DashboardLayout implements OnInit {
     });
   }
 
-  verVitrina(): void
-  {
+  verVitrina(): void {
     const slug = this.tienda()?.slug;
     if (!slug) return;
     window.open(`/${slug}`, '_blank');
   }
 
-  cerrarSesion(): void
-  {
+  cerrarSesion(): void {
     this.tiendaService.limpiarEstado();
     this.authService.logout();
     this.router.navigate(['/dashboard/login']);
   }
 
-  onBuscar(termino: string): void
-  {
+  onBuscar(termino: string): void {
     console.log('Buscando:', termino);
   }
 
-  onAbrirFiltros(): void
-  {
+  onAbrirFiltros(): void {
     console.log('Abrir modal de filtros');
   }
 
-  onSeleccionarCategoria(id: string | null): void
-  {
+  onSeleccionarCategoria(id: string | null): void {
     this.categoriaActivaId.set(id);
     console.log('Categoría seleccionada:', id);
   }
 
-  onAgregarCategoria(): void
-  {
-    console.log('Abrir modal crear categoría');
+  onAgregarCategoria(): void {
+    this.categoriaSeleccionada.set(null);
+    this.modalCategoriaAbierto.set(true);
   }
 
-  onEditarCategoria(categoria: Categoria): void
-  {
-    console.log('Abrir modal editar categoría:', categoria);
+  onEditarCategoria(categoria: Categoria): void {
+    this.categoriaSeleccionada.set(categoria);
+    this.modalCategoriaAbierto.set(true);
   }
 
-  onEliminarCategoria(categoria: Categoria): void
-  {
+  cerrarModalCategoria(): void {
+    if (this.guardandoCategoria()) return;
+    this.modalCategoriaAbierto.set(false);
+    this.categoriaSeleccionada.set(null);
+  }
+
+  onEliminarCategoria(categoria: Categoria): void {
     console.log('Eliminar categoría:', categoria);
   }
 
-  onCrearProducto(): void
-  {
+  guardarCategoria(payload: CategoriaRequest): void {
+    this.guardandoCategoria.set(true);
+    const editando = this.categoriaSeleccionada();
+
+    const peticion$ = editando
+      ? this.categoriaService.actualizarCategoria(editando.id, payload)
+      : this.categoriaService.crearCategoria(payload);
+
+    peticion$.subscribe({
+      next: () => {
+        this.guardandoCategoria.set(false);
+        this.modalCategoriaAbierto.set(false);
+        this.categoriaSeleccionada.set(null);
+        toast.success(editando ? 'Categoría actualizada' : 'Categoría creada');
+      },
+      error: () => {
+        this.guardandoCategoria.set(false);
+      },
+    });
+  }
+
+  onCrearProducto(): void {
     console.log('Abrir modal crear producto');
   }
 
-  onAbrirPerfil(): void
-  {
+  onAbrirPerfil(): void {
     console.log('Abrir modal perfil / configuración de tienda');
   }
 
-  cargarProductos(page = 0): void
-  {
+  cargarProductos(page = 0): void {
     this.cargandoProductos.set(true);
     this.productoService
       .listarProductos({
@@ -124,29 +145,24 @@ export class DashboardLayout implements OnInit {
       });
   }
 
-  onToggleDisponible(evento: { producto: Producto; valor: boolean }): void
-  {
+  onToggleDisponible(evento: { producto: Producto; valor: boolean }): void {
     console.log('Toggle disponible:', evento);
     this.productoService.cambiarDisponibilidad(evento.producto.id, evento.valor).subscribe();
   }
 
-  onToggleDestacado(evento: { producto: Producto; valor: boolean }): void
-  {
+  onToggleDestacado(evento: { producto: Producto; valor: boolean }): void {
     this.productoService.cambiarDestacado(evento.producto.id, evento.valor).subscribe();
   }
 
-  onEditarProducto(producto: Producto): void
-  {
+  onEditarProducto(producto: Producto): void {
     console.log('Abrir modal editar producto:', producto);
   }
 
-  onEliminarProducto(producto: Producto): void
-  {
+  onEliminarProducto(producto: Producto): void {
     this.productoService.eliminarProducto(producto.id).subscribe();
   }
 
-  onCambiarPagina(pagina: number): void
-  {
+  onCambiarPagina(pagina: number): void {
     this.cargarProductos(pagina);
   }
 }

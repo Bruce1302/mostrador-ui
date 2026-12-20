@@ -1,0 +1,83 @@
+<div class="modal-backdrop bg-black/40 backdrop-blur-xs" (click)="cerrar.emit()">
+  <div
+    class="modal-card rounded-2xl border border-slate-200 bg-white shadow-xl"
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+  >
+    <!-- Encabezado -->
+    <div class="modal-header">
+      <h2 class="text-lg font-semibold text-slate-900">
+        {{ categoriaEditar() ? 'Editar categoría' : 'Nueva categoría' }}
+      </h2>
+      <button
+        type="button"
+        hlmBtn
+        variant="ghost"
+        size="icon"
+        class="modal-close rounded-full"
+        (click)="cerrar.emit()"
+        aria-label="Cerrar modal"
+      >
+        <ng-icon name="lucideX" class="size-4" />
+      </button>
+    </div>
+
+    <!-- Formulario -->
+    <form (submit)="onSubmit($event)" novalidate>
+      <div class="form-group">
+        <label for="nombreCategoria" class="form-label text-sm font-medium text-slate-700">
+          Nombre de la categoría
+        </label>
+        <input
+          hlmInput
+          id="nombreCategoria"
+          type="text"
+          [formField]="categoriaForm.nombre"
+          placeholder="Ej. Polos, Accesorios, Bebidas..."
+          class="form-input rounded-xl focus-visible:ring-0 data-[matches-spartan-invalid=true]:border-red-400 data-[matches-spartan-invalid=true]:ring-0"
+          autofocus
+        />
+
+        @let errorNombre = categoriaForm.nombre().touched() && categoriaForm.nombre().invalid();
+        <div class="error-collapse" [class.is-open]="errorNombre">
+          <div class="error-inner">
+            <p class="error-text text-xs text-red-600">
+              {{ categoriaForm.nombre().errors()[0]?.message }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="modal-actions">
+        <button
+          type="button"
+          hlmBtn
+          variant="outline"
+          class="action-btn"
+          (click)="cerrar.emit()"
+          [disabled]="guardando()"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          hlmBtn
+          class="action-btn"
+          [disabled]="categoriaForm.nombre().invalid() || guardando()"
+        >
+          @if (guardando())
+          {
+            <ng-icon name="lucideLoader2" class="size-4 animate-spin" />
+            Guardando...
+          }
+          @else
+          {
+            {{ categoriaEditar() ? 'Guardar cambios' : 'Crear categoría' }}
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
