@@ -12,9 +12,17 @@ import { ProductosGrid } from '../../components/productos-grid/productos-grid';
 import { ProductoService } from '../../../../core/services/producto-service';
 import { Producto } from '../../../../core/models/producto.model';
 import { CategoriaFormModal } from '../../components/categoria-form-modal/categoria-form-modal';
+import { FiltrosModal, FiltrosProductos } from '../../components/filtros-modal/filtros-modal';
 
 @Component({
-  imports: [BuscadorToolbar, CategoriasPanel, OpcionesBar, ProductosGrid, CategoriaFormModal],
+  imports: [
+    BuscadorToolbar,
+    CategoriasPanel,
+    OpcionesBar,
+    ProductosGrid,
+    CategoriaFormModal,
+    FiltrosModal,
+  ],
   selector: 'app-dashboard-layout',
   styleUrl: './dashboard-layout.css',
   templateUrl: './dashboard-layout.html',
@@ -25,6 +33,7 @@ export class DashboardLayout implements OnInit {
   private readonly categoriaService = inject(CategoriaService);
   private readonly productoService = inject(ProductoService);
   private readonly router = inject(Router);
+  private searchTimeout?: ReturnType<typeof setTimeout>;
 
   readonly categorias = this.categoriaService.categorias;
   readonly categoriaActivaId = signal<string | null>(null);
@@ -39,6 +48,13 @@ export class DashboardLayout implements OnInit {
   readonly modalCategoriaAbierto = signal<boolean>(false);
   readonly categoriaSeleccionada = signal<Categoria | null>(null);
   readonly guardandoCategoria = signal<boolean>(false);
+
+  readonly modalFiltrosAbierto = signal<boolean>(false);
+  readonly filtrosProductos = signal<FiltrosProductos>({
+    disponible: null,
+    destacado: null,
+    orden: 'recientes',
+  });
 
   ngOnInit(): void {
     this.tiendaService.obtenerMiTienda().subscribe();
@@ -69,11 +85,31 @@ export class DashboardLayout implements OnInit {
   }
 
   onBuscar(termino: string): void {
-    console.log('Buscando:', termino);
+    this.terminoBusqueda.set(termino);
+    clearTimeout(this.searchTimeout);
+
+    // Si limpió el campo, recarga de inmediato
+    if (!termino.trim())
+    {
+      this.cargarProductos(0);
+      return;
+    }
+
+    // Espera 350 ms sin teclear antes de consultar la API
+    this.searchTimeout = setTimeout(() =>
+    {
+      this.cargarProductos(0);
+    }, 350);
   }
 
   onAbrirFiltros(): void {
-    console.log('Abrir modal de filtros');
+    this.modalFiltrosAbierto.set(true);
+  }
+
+  onAplicarFiltros(filtros: FiltrosProductos): void {
+    this.filtrosProductos.set(filtros);
+    this.modalFiltrosAbierto.set(false);
+    this.cargarProductos(0);
   }
 
   onSeleccionarCategoria(id: string | null): void {
@@ -132,10 +168,20 @@ export class DashboardLayout implements OnInit {
 
   cargarProductos(page = 0): void {
     this.cargandoProductos.set(true);
+    const f = this.filtrosProductos();
+    const sortMap = {
+      recientes: 'fechaCreacion,desc',
+      precio_asc: 'precio,asc',
+      precio_desc: 'precio,desc',
+    };
+
     this.productoService
       .listarProductos({
         categoriaId: this.categoriaActivaId(),
         buscar: this.terminoBusqueda(),
+        disponible: f.disponible,
+        destacado: f.destacado,
+        sort: sortMap[f.orden],
         page,
         size: 20,
       })

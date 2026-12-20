@@ -1,0 +1,131 @@
+<div class="modal-backdrop bg-black/40 backdrop-blur-xs" (click)="cerrar.emit()">
+  <div
+    class="modal-card rounded-2xl border border-slate-200 bg-white shadow-xl"
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+  >
+    <!-- Encabezado -->
+    <div class="modal-header">
+      <h2 class="text-lg font-semibold text-slate-900">Filtrar y ordenar</h2>
+      <button
+        type="button"
+        hlmBtn
+        variant="ghost"
+        size="icon"
+        class="modal-close rounded-full"
+        (click)="cerrar.emit()"
+        aria-label="Cerrar modal"
+      >
+        <ng-icon name="lucideX" class="size-4" />
+      </button>
+    </div>
+
+    <!-- Sección: Disponibilidad -->
+    <div class="filter-section">
+      <span class="filter-label text-sm font-medium text-slate-700">Disponibilidad</span>
+      <div class="chips-group">
+        <button
+          type="button"
+          class="chip-btn rounded-xl border text-sm font-medium transition-colors"
+          [class]="disponible() === null ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          (click)="disponible.set(null)"
+        >
+          Todos
+        </button>
+        <button
+          type="button"
+          class="chip-btn rounded-xl border text-sm font-medium transition-colors"
+          [class]="disponible() === true ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          (click)="disponible.set(true)"
+        >
+          Disponibles
+        </button>
+        <button
+          type="button"
+          class="chip-btn rounded-xl border text-sm font-medium transition-colors"
+          [class]="disponible() === false ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          (click)="disponible.set(false)"
+        >
+          Agotados
+        </button>
+      </div>
+    </div>
+
+    <!-- Sección: Destacados -->
+    <div class="filter-section">
+      <span class="filter-label text-sm font-medium text-slate-700">Destacados</span>
+      <div class="chips-group">
+        <button
+          type="button"
+          class="chip-btn rounded-xl border text-sm font-medium transition-colors"
+          [class]="destacado() === null ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          (click)="destacado.set(null)"
+        >
+          Todos
+        </button>
+        <button
+          type="button"
+          class="chip-btn rounded-xl border text-sm font-medium transition-colors"
+          [class]="destacado() === true ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          (click)="destacado.set(true)"
+        >
+          Solo destacados
+        </button>
+      </div>
+    </div>
+
+    <!-- Sección: Ordenar por -->
+    <div class="filter-section">
+      <span class="filter-label text-sm font-medium text-slate-700">Ordenar por</span>
+      <div class="sort-group">
+        <button
+          type="button"
+          class="sort-btn rounded-xl border text-sm font-medium transition-colors"
+          [class]="orden() === 'recientes' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          (click)="orden.set('recientes')"
+        >
+          Más recientes
+        </button>
+        <button
+          type="button"
+          class="sort-btn rounded-xl border text-sm font-medium transition-colors"
+          [class]="orden() === 'precio_asc' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          (click)="orden.set('precio_asc')"
+        >
+          Precio: menor a mayor
+        </button>
+        <button
+          type="button"
+          class="sort-btn rounded-xl border text-sm font-medium transition-colors"
+          [class]="orden() === 'precio_desc' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          (click)="orden.set('precio_desc')"
+        >
+          Precio: mayor a menor
+        </button>
+      </div>
+    </div>
+
+    <!-- Acciones -->
+    <div class="modal-actions">
+      <button
+        type="button"
+        hlmBtn
+        variant="outline"
+        class="action-btn"
+        (click)="limpiar()"
+      >
+        <ng-icon name="lucideRotateCcw" class="size-4" />
+        Limpiar
+      </button>
+      <button
+        type="button"
+        hlmBtn
+        class="action-btn"
+        (click)="onAplicar()"
+      >
+        Aplicar filtros
+      </button>
+    </div>
+  </div>
+</div>

@@ -5,10 +5,12 @@ import { Producto, ProductoRequest } from '../models/producto.model';
 import { PageMetadata, PageResponse } from '../models/page.model';
 import { Observable, tap } from 'rxjs';
 
-export interface FiltroProductosDashboard
-{
+export interface FiltroProductosDashboard {
   categoriaId?: string | null;
-  buscar?: string;
+  buscar?: string | null;
+  disponible?: boolean | null;
+  destacado?: boolean | null;
+  sort?: string;
   page?: number;
   size?: number;
 }
@@ -34,9 +36,20 @@ export class ProductoService {
       .set('page', String(filtros.page ?? 0))
       .set('size', String(filtros.size ?? 20));
 
-    if (filtros.categoriaId) params = params.set('categoriaId', filtros.categoriaId);
+    if (filtros.categoriaId)
+      params = params.set('categoriaId', filtros.categoriaId);
 
-    if (filtros.buscar?.trim()) params = params.set('buscar', filtros.buscar.trim());
+    if (filtros.buscar?.trim())
+      params = params.set('buscar', filtros.buscar.trim());
+
+    if (filtros.disponible !== null && filtros.disponible !== undefined)
+      params = params.set('disponible', String(filtros.disponible));
+
+    if (filtros.destacado !== null && filtros.destacado !== undefined)
+      params = params.set('destacado', String(filtros.destacado));
+
+    if (filtros.sort)
+      params = params.set('sort', filtros.sort);
 
     return this.http.get<PageResponse<Producto>>(this.apiUrl, { params }).pipe(
       tap((respuesta) => {

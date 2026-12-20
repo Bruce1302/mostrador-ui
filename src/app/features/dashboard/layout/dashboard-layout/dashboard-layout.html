@@ -53,3 +53,12 @@
     (guardar)="guardarCategoria($event)"
   />
 }
+
+@if (modalFiltrosAbierto())
+{
+  <app-filtros-modal
+    [filtrosActuales]="filtrosProductos()"
+    (cerrar)="modalFiltrosAbierto.set(false)"
+    (aplicar)="onAplicarFiltros($event)"
+  />
+}

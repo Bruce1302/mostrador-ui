@@ -1,0 +1,108 @@
+.modal-backdrop
+{
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-card
+{
+  width: 100%;
+  max-width: 28rem;
+  padding: 1.5rem;
+}
+
+.modal-header
+{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.modal-close
+{
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+.filter-section
+{
+  margin-bottom: 1.25rem;
+}
+
+.filter-label
+{
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.chips-group
+{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip-btn
+{
+  padding: 0.5rem 0.875rem;
+  cursor: pointer;
+}
+
+.sort-group
+{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sort-btn
+{
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.modal-actions
+{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.action-btn
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 480px)
+{
+  .modal-card
+  {
+    padding: 1.25rem;
+  }
+
+  .modal-actions
+  {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .action-btn
+  {
+    width: 100%;
+  }
+}
