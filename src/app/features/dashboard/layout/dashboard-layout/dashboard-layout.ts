@@ -13,6 +13,10 @@ import { ProductoService } from '../../../../core/services/producto-service';
 import { Producto } from '../../../../core/models/producto.model';
 import { CategoriaFormModal } from '../../components/categoria-form-modal/categoria-form-modal';
 import { FiltrosModal, FiltrosProductos } from '../../components/filtros-modal/filtros-modal';
+import {
+  GuardarPerfilPayload,
+  TiendaPerfilModal,
+} from '../../components/tienda-perfil-modal/tienda-perfil-modal';
 
 @Component({
   imports: [
@@ -22,6 +26,7 @@ import { FiltrosModal, FiltrosProductos } from '../../components/filtros-modal/f
     ProductosGrid,
     CategoriaFormModal,
     FiltrosModal,
+    TiendaPerfilModal,
   ],
   selector: 'app-dashboard-layout',
   styleUrl: './dashboard-layout.css',
@@ -48,6 +53,9 @@ export class DashboardLayout implements OnInit {
   readonly modalCategoriaAbierto = signal<boolean>(false);
   readonly categoriaSeleccionada = signal<Categoria | null>(null);
   readonly guardandoCategoria = signal<boolean>(false);
+
+  readonly modalPerfilAbierto = signal<boolean>(false);
+  readonly guardandoPerfil = signal<boolean>(false);
 
   readonly modalFiltrosAbierto = signal<boolean>(false);
   readonly filtrosProductos = signal<FiltrosProductos>({
@@ -89,15 +97,13 @@ export class DashboardLayout implements OnInit {
     clearTimeout(this.searchTimeout);
 
     // Si limpió el campo, recarga de inmediato
-    if (!termino.trim())
-    {
+    if (!termino.trim()) {
       this.cargarProductos(0);
       return;
     }
 
     // Espera 350 ms sin teclear antes de consultar la API
-    this.searchTimeout = setTimeout(() =>
-    {
+    this.searchTimeout = setTimeout(() => {
       this.cargarProductos(0);
     }, 350);
   }
@@ -162,10 +168,6 @@ export class DashboardLayout implements OnInit {
     console.log('Abrir modal crear producto');
   }
 
-  onAbrirPerfil(): void {
-    console.log('Abrir modal perfil / configuración de tienda');
-  }
-
   cargarProductos(page = 0): void {
     this.cargandoProductos.set(true);
     const f = this.filtrosProductos();
@@ -210,5 +212,46 @@ export class DashboardLayout implements OnInit {
 
   onCambiarPagina(pagina: number): void {
     this.cargarProductos(pagina);
+  }
+
+  onAbrirPerfil(): void {
+    if (!this.tienda()) return;
+    this.modalPerfilAbierto.set(true);
+  }
+
+  cerrarModalPerfil(): void {
+    if (this.guardandoPerfil()) return;
+    this.modalPerfilAbierto.set(false);
+  }
+
+  onGuardarPerfil({ datos, logoFile }: GuardarPerfilPayload): void
+  {
+    this.guardandoPerfil.set(true);
+
+    this.tiendaService.actualizarPerfil(datos).subscribe({
+      next: () => {
+        if (!logoFile) {
+          this.guardandoPerfil.set(false);
+          this.modalPerfilAbierto.set(false);
+          toast.success('Perfil actualizado');
+          return;
+        }
+
+        this.tiendaService.actualizarLogo(logoFile).subscribe({
+          next: () => {
+            this.guardandoPerfil.set(false);
+            this.modalPerfilAbierto.set(false);
+            toast.success('Perfil y logo actualizados');
+          },
+          error: () => {
+            this.guardandoPerfil.set(false);
+            toast.error('Perfil guardado, pero no se pudo subir el logo');
+          },
+        });
+      },
+      error: () => {
+        this.guardandoPerfil.set(false);
+      },
+    });
   }
 }

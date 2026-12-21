@@ -1,0 +1,216 @@
+<div class="modal-backdrop bg-black/40 backdrop-blur-xs" (click)="cerrar.emit()">
+  <div
+    class="modal-card rounded-2xl border border-slate-200 bg-white shadow-xl"
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+  >
+    <!-- Encabezado -->
+    <div class="modal-header">
+      <h2 class="text-lg font-semibold text-slate-900">Perfil de la tienda</h2>
+      <button
+        type="button"
+        hlmBtn
+        variant="ghost"
+        size="icon"
+        class="modal-close rounded-full"
+        (click)="cerrar.emit()"
+        aria-label="Cerrar modal"
+      >
+        <ng-icon name="lucideX" class="size-4" />
+      </button>
+    </div>
+
+    <form (submit)="onSubmit($event)" novalidate>
+      <div class="modal-body">
+        <!-- Logo -->
+        <div class="logo-row">
+          <div class="logo-preview rounded-2xl border border-slate-200 bg-slate-50">
+            @if (logoPreview()) {
+              <img [src]="logoPreview()" alt="Logo de la tienda" class="logo-img" />
+            } @else {
+              <ng-icon name="lucideImagePlus" class="size-6 text-slate-400" />
+            }
+          </div>
+
+          <div class="logo-actions">
+            <label
+              for="inputLogo"
+              hlmBtn
+              variant="outline"
+              class="upload-btn cursor-pointer text-sm"
+            >
+              Cambiar logo
+            </label>
+            <input
+              id="inputLogo"
+              type="file"
+              accept="image/*"
+              class="hidden"
+              (change)="onLogoSeleccionado($event)"
+            />
+            <p class="text-xs text-slate-500">PNG, JPG o WebP (máx. 5 MB)</p>
+          </div>
+        </div>
+
+        <!-- Nombre -->
+        <div class="form-group">
+          <label for="tiendaNombre" class="form-label text-sm font-medium text-slate-700">
+            Nombre de la tienda
+          </label>
+          <input
+            hlmInput
+            id="tiendaNombre"
+            type="text"
+            [formField]="perfilForm.nombre"
+            placeholder="Ej. Moda Sur"
+            class="form-input rounded-xl focus-visible:ring-0 data-[matches-spartan-invalid=true]:border-red-400 data-[matches-spartan-invalid=true]:ring-0"
+          />
+        </div>
+
+        <!-- Slug y WhatsApp -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="tiendaSlug" class="form-label text-sm font-medium text-slate-700">
+              Enlace (slug)
+            </label>
+            <input
+              hlmInput
+              id="tiendaSlug"
+              type="text"
+              [formField]="perfilForm.slug"
+              placeholder="moda-sur"
+              class="form-input rounded-xl focus-visible:ring-0 data-[matches-spartan-invalid=true]:border-red-400 data-[matches-spartan-invalid=true]:ring-0"
+            />
+            <p class="mt-1 text-xs text-amber-600">
+              Si lo cambias, los enlaces antiguos dejarán de funcionar.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="tiendaWhatsapp" class="form-label text-sm font-medium text-slate-700">
+              WhatsApp (con código de país)
+            </label>
+            <input
+              hlmInput
+              id="tiendaWhatsapp"
+              type="tel"
+              [formField]="perfilForm.whatsapp"
+              placeholder="51999333444"
+              class="form-input rounded-xl focus-visible:ring-0 data-[matches-spartan-invalid=true]:border-red-400 data-[matches-spartan-invalid=true]:ring-0"
+            />
+          </div>
+        </div>
+
+        <!-- Horario y Dirección -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="tiendaHorario" class="form-label text-sm font-medium text-slate-700">
+              Horario (opcional)
+            </label>
+            <input
+              hlmInput
+              id="tiendaHorario"
+              type="text"
+              [formField]="perfilForm.horario"
+              placeholder="Lun - Sáb, 9am a 8pm"
+              class="form-input rounded-xl focus-visible:ring-0"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="tiendaDireccion" class="form-label text-sm font-medium text-slate-700">
+              Dirección (opcional)
+            </label>
+            <input
+              hlmInput
+              id="tiendaDireccion"
+              type="text"
+              [formField]="perfilForm.direccion"
+              placeholder="Av. Principal 123"
+              class="form-input rounded-xl focus-visible:ring-0"
+            />
+          </div>
+        </div>
+
+        <!-- Colores de marca -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="colorPrimarioText" class="form-label text-sm font-medium text-slate-700">
+              Color principal
+            </label>
+            <div class="color-picker-row">
+              <input
+                type="color"
+                aria-label="Seleccionar color principal"
+                class="color-swatch rounded-xl border border-slate-200"
+                [value]="_model().colorPrimario"
+                (input)="onColorChange('colorPrimario', $any($event.target).value)"
+              />
+              <input
+                hlmInput
+                id="colorPrimarioText"
+                type="text"
+                [value]="_model().colorPrimario"
+                (input)="onColorChange('colorPrimario', $any($event.target).value)"
+                placeholder="#0F172A"
+                class="form-input rounded-xl font-mono text-sm uppercase focus-visible:ring-0"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="colorSecundarioText" class="form-label text-sm font-medium text-slate-700">
+              Color secundario
+            </label>
+            <div class="color-picker-row">
+              <input
+                type="color"
+                aria-label="Seleccionar color secundario"
+                class="color-swatch rounded-xl border border-slate-200"
+                [value]="_model().colorSecundario"
+                (input)="onColorChange('colorSecundario', $any($event.target).value)"
+              />
+              <input
+                hlmInput
+                id="colorSecundarioText"
+                type="text"
+                [value]="_model().colorSecundario"
+                (input)="onColorChange('colorSecundario', $any($event.target).value)"
+                placeholder="#F59E0B"
+                class="form-input rounded-xl font-mono text-sm uppercase focus-visible:ring-0"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="modal-actions">
+        <button
+          type="button"
+          hlmBtn
+          variant="outline"
+          class="action-btn"
+          (click)="cerrar.emit()"
+          [disabled]="guardando()"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          hlmBtn
+          class="action-btn"
+          [disabled]="perfilForm.nombre().invalid() || perfilForm.slug().invalid() || perfilForm.whatsapp().invalid() || guardando()"
+        >
+          @if (guardando()) {
+            <ng-icon name="lucideLoader2" class="size-4 animate-spin" />
+            Guardando...
+          } @else {
+            Guardar cambios
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

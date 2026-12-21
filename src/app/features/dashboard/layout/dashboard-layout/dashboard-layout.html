@@ -62,3 +62,13 @@
     (aplicar)="onAplicarFiltros($event)"
   />
 }
+
+@if (modalPerfilAbierto() && tienda())
+{
+  <app-tienda-perfil-modal
+    [tienda]="tienda()!"
+    [guardando]="guardandoPerfil()"
+    (cerrar)="cerrarModalPerfil()"
+    (guardar)="onGuardarPerfil($event)"
+  />
+}

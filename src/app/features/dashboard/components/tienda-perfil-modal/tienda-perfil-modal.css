@@ -1,0 +1,172 @@
+.modal-backdrop
+{
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-card
+{
+  width: 100%;
+  max-width: 36rem;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.modal-header
+{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-shrink: 0;
+}
+
+.modal-close
+{
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+.modal-body
+{
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.logo-row
+{
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.logo-preview
+{
+  width: 4.5rem;
+  height: 4.5rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.logo-img
+{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.logo-actions
+{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+}
+
+.form-grid
+{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+.form-group
+{
+  margin-bottom: 1rem;
+}
+
+.form-label
+{
+  display: block;
+  margin-bottom: 0.375rem;
+}
+
+.form-input
+{
+  width: 100%;
+  height: 2.75rem;
+}
+
+.color-picker-row
+{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.color-swatch
+{
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  padding: 0.125rem;
+  cursor: pointer;
+  background: transparent;
+}
+
+.color-swatch::-webkit-color-swatch-wrapper
+{
+  padding: 0;
+}
+
+.color-swatch::-webkit-color-swatch
+{
+  border: none;
+  border-radius: 0.5rem;
+}
+
+.modal-actions
+{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-shrink: 0;
+}
+
+.action-btn
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px)
+{
+  .modal-card
+  {
+    padding: 1.25rem;
+  }
+
+  .form-grid
+  {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .modal-actions
+  {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .action-btn
+  {
+    width: 100%;
+  }
+}
