@@ -18,6 +18,11 @@ import {
   TiendaPerfilModal,
 } from '../../components/tienda-perfil-modal/tienda-perfil-modal';
 import { GuardarProductoPayload, ProductoFormModal } from '../../components/producto-form-modal/producto-form-modal';
+import { ConfirmarEliminarModal } from '../../components/confirmar-eliminar-modal/confirmar-eliminar-modal';
+
+type AccionEliminar =
+  | { tipo: 'producto'; id: string; nombre: string }
+  | { tipo: 'categoria'; id: string; nombre: string };
 
 @Component({
   imports: [
@@ -29,6 +34,7 @@ import { GuardarProductoPayload, ProductoFormModal } from '../../components/prod
     FiltrosModal,
     TiendaPerfilModal,
     ProductoFormModal,
+    ConfirmarEliminarModal,
   ],
   selector: 'app-dashboard-layout',
   styleUrl: './dashboard-layout.css',
@@ -69,6 +75,9 @@ export class DashboardLayout implements OnInit {
   readonly modalProductoAbierto = signal<boolean>(false);
   readonly productoSeleccionado = signal<Producto | null>(null);
   readonly guardandoProducto = signal<boolean>(false);
+
+  readonly itemAEliminar = signal<AccionEliminar | null>(null);
+  readonly eliminandoItem = signal<boolean>(false);
 
   ngOnInit(): void {
     this.tiendaService.obtenerMiTienda().subscribe();
@@ -145,10 +154,6 @@ export class DashboardLayout implements OnInit {
     this.categoriaSeleccionada.set(null);
   }
 
-  onEliminarCategoria(categoria: Categoria): void {
-    console.log('Eliminar categoría:', categoria);
-  }
-
   guardarCategoria(payload: CategoriaRequest): void {
     this.guardandoCategoria.set(true);
     const editando = this.categoriaSeleccionada();
@@ -202,10 +207,6 @@ export class DashboardLayout implements OnInit {
 
   onToggleDestacado(evento: { producto: Producto; valor: boolean }): void {
     this.productoService.cambiarDestacado(evento.producto.id, evento.valor).subscribe();
-  }
-
-  onEliminarProducto(producto: Producto): void {
-    this.productoService.eliminarProducto(producto.id).subscribe();
   }
 
   onCambiarPagina(pagina: number): void {
@@ -286,6 +287,47 @@ export class DashboardLayout implements OnInit {
       },
       error: () => {
         this.guardandoProducto.set(false);
+      },
+    });
+  }
+
+  pedirEliminarProducto(producto: Producto): void {
+    this.itemAEliminar.set({ tipo: 'producto', id: producto.id, nombre: producto.nombre });
+  }
+
+  pedirEliminarCategoria(categoria: Categoria): void {
+    this.itemAEliminar.set({ tipo: 'categoria', id: categoria.id, nombre: categoria.nombre });
+  }
+
+  cerrarModalEliminar(): void {
+    if (!this.eliminandoItem()) {
+      this.itemAEliminar.set(null);
+    }
+  }
+
+  confirmarEliminacion(): void {
+    const target = this.itemAEliminar();
+    if (!target) return;
+
+    this.eliminandoItem.set(true);
+
+    const request$ =
+      target.tipo === 'producto'
+        ? this.productoService.eliminarProducto(target.id)
+        : this.categoriaService.eliminarCategoria(target.id);
+
+    request$.subscribe({
+      next: () => {
+        this.eliminandoItem.set(false);
+        this.itemAEliminar.set(null);
+        if (target.tipo === 'producto') {
+          this.cargarProductos(0);
+        } else {
+          this.categoriaService.listarCategorias().subscribe();
+        }
+      },
+      error: () => {
+        this.eliminandoItem.set(false);
       },
     });
   }

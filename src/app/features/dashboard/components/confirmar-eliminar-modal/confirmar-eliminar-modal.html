@@ -1,0 +1,70 @@
+<div
+  class="modal-backdrop bg-slate-900/45 backdrop-blur-xs"
+  (click)="onBackdropClick()"
+>
+  <div
+    class="modal-card rounded-2xl border border-slate-200/80 bg-white shadow-2xl"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="modal-header">
+      <div class="flex items-center gap-2.5">
+        <div class="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600">
+          <ng-icon name="lucideTriangleAlert" class="size-5" />
+        </div>
+        <h2 class="text-base font-semibold text-slate-900">{{ titulo() }}</h2>
+      </div>
+
+      <button
+        type="button"
+        hlmBtn
+        variant="ghost"
+        size="icon"
+        class="modal-close rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+        [disabled]="eliminando()"
+        (click)="cerrar.emit()"
+        aria-label="Cerrar"
+      >
+        <ng-icon name="lucideX" class="size-4" />
+      </button>
+    </div>
+
+    <div class="modal-body text-sm text-slate-600">
+      <p>
+        {{ mensaje() }}
+        @if (nombreElemento()) {
+          <strong class="font-semibold text-slate-900">“{{ nombreElemento() }}”</strong>.
+        }
+      </p>
+    </div>
+
+    <div class="modal-actions">
+      <button
+        type="button"
+        hlmBtn
+        variant="outline"
+        class="action-btn rounded-xl border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+        [disabled]="eliminando()"
+        (click)="cerrar.emit()"
+      >
+        Cancelar
+      </button>
+
+      <button
+        type="button"
+        hlmBtn
+        variant="destructive"
+        class="action-btn rounded-xl bg-red-600 text-white hover:bg-red-700"
+        [disabled]="eliminando()"
+        (click)="confirmar.emit()"
+      >
+        @if (eliminando()) {
+          <ng-icon name="lucideLoader2" class="size-4 animate-spin" />
+          <span>Eliminando...</span>
+        } @else {
+          <ng-icon name="lucideTrash2" class="size-4" />
+          <span>{{ textoConfirmar() }}</span>
+        }
+      </button>
+    </div>
+  </div>
+</div>

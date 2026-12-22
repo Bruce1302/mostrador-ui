@@ -16,7 +16,7 @@
       (seleccionarCategoria)="onSeleccionarCategoria($event)"
       (agregarCategoria)="onAgregarCategoria()"
       (editarCategoria)="onEditarCategoria($event)"
-      (eliminarCategoria)="onEliminarCategoria($event)"
+      (eliminarCategoria)="pedirEliminarCategoria($event)"
     />
   </aside>
 
@@ -38,7 +38,7 @@
       (toggleDisponible)="onToggleDisponible($event)"
       (toggleDestacado)="onToggleDestacado($event)"
       (editarProducto)="onEditarProducto($event)"
-      (eliminarProducto)="onEliminarProducto($event)"
+      (eliminarProducto)="pedirEliminarProducto($event)"
       (cambiarPagina)="onCambiarPagina($event)"
     />
   </main>
@@ -81,5 +81,21 @@
     [guardando]="guardandoProducto()"
     (cerrar)="cerrarModalProducto()"
     (guardar)="onGuardarProducto($event)"
+  />
+}
+
+@if (itemAEliminar(); as item)
+{
+  <app-confirmar-eliminar-modal
+    [titulo]="item.tipo === 'producto' ? '¿Eliminar producto?' : '¿Eliminar categoría?'"
+    [mensaje]="
+      item.tipo === 'producto'
+        ? 'Se eliminarán también sus fotos asociadas. Vas a borrar'
+        : 'Solo podrás borrarla si no tiene productos asignados. Vas a borrar'
+    "
+    [nombreElemento]="item.nombre"
+    [eliminando]="eliminandoItem()"
+    (cerrar)="cerrarModalEliminar()"
+    (confirmar)="confirmarEliminacion()"
   />
 }

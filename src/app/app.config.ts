@@ -23,6 +23,7 @@ import {
   lucideSlidersHorizontal,
   lucideStore,
   lucideTrash2,
+  lucideTriangleAlert,
   lucideUser,
   lucideX,
 } from '@ng-icons/lucide';
@@ -55,6 +56,7 @@ export const appConfig: ApplicationConfig = {
       lucideX,
       lucideLoader2,
       lucideRotateCcw,
+      lucideTriangleAlert,
     }),
   ],
 };
