@@ -1,0 +1,305 @@
+<div class="modal-backdrop bg-black/40 backdrop-blur-xs" (click)="cerrar.emit()">
+  <div
+    class="modal-card rounded-2xl border border-slate-200 bg-white shadow-xl"
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+  >
+    <!-- Encabezado -->
+    <div class="modal-header">
+      <h2 class="text-lg font-semibold text-slate-900">
+        {{ productoEditar() ? 'Editar producto' : 'Nuevo producto' }}
+      </h2>
+      <button
+        type="button"
+        hlmBtn
+        variant="ghost"
+        size="icon"
+        class="modal-close rounded-full"
+        (click)="cerrar.emit()"
+        aria-label="Cerrar modal"
+      >
+        <ng-icon name="lucideX" class="size-4" />
+      </button>
+    </div>
+
+    <form (submit)="onSubmit($event)" novalidate>
+      <div class="modal-body">
+        <!-- Fotos (máx. 4) -->
+        <div class="form-group">
+          <div class="label-row">
+            <span class="form-label text-sm font-medium text-slate-700">Fotos del producto</span>
+            <span class="text-xs text-slate-500">{{ totalImagenes() }} / 4</span>
+          </div>
+
+          <div class="images-grid">
+            @for (url of imagenesExistentes(); track url; let i = $index) {
+              <div class="image-tile rounded-xl border border-slate-200 bg-slate-50">
+                <img [src]="url" alt="Foto del producto" class="image-thumb" />
+                <button
+                  type="button"
+                  class="remove-img-btn rounded-full bg-black/65 text-white hover:bg-red-600"
+                  (click)="quitarImagenExistente(i)"
+                  aria-label="Quitar imagen"
+                >
+                  <ng-icon name="lucideTrash2" class="size-3.5" />
+                </button>
+              </div>
+            }
+
+            @for (preview of previewsNuevos(); track preview; let i = $index) {
+              <div class="image-tile rounded-xl border border-slate-200 bg-slate-50">
+                <img [src]="preview" alt="Vista previa" class="image-thumb" />
+                <button
+                  type="button"
+                  class="remove-img-btn rounded-full bg-black/65 text-white hover:bg-red-600"
+                  (click)="quitarImagenNueva(i)"
+                  aria-label="Quitar imagen"
+                >
+                  <ng-icon name="lucideTrash2" class="size-3.5" />
+                </button>
+              </div>
+            }
+
+            @if (puedeAgregarImagenes()) {
+              <label
+                for="inputFotosProducto"
+                class="image-add-tile cursor-pointer rounded-xl border border-dashed border-slate-300 bg-slate-50 text-slate-500 transition-colors hover:border-slate-400 hover:bg-slate-100"
+              >
+                <ng-icon name="lucideImagePlus" class="size-5" />
+                <span class="text-xs font-medium">Subir</span>
+              </label>
+              <input
+                id="inputFotosProducto"
+                type="file"
+                accept="image/*"
+                multiple
+                class="hidden"
+                (change)="onImagenesSeleccionadas($event)"
+              />
+            }
+          </div>
+
+          @if (errorImagenes()) {
+            <p class="mt-1.5 text-xs text-amber-600">{{ errorImagenes() }}</p>
+          }
+        </div>
+
+        <!-- Nombre -->
+        <div class="form-group">
+          <label for="prodNombre" class="form-label text-sm font-medium text-slate-700">
+            Nombre del producto
+          </label>
+          <input
+            hlmInput
+            id="prodNombre"
+            type="text"
+            [formField]="productoForm.nombre"
+            placeholder="Ej. Casaca bomber negra"
+            class="form-input rounded-xl focus-visible:ring-0 data-[matches-spartan-invalid=true]:border-red-400 data-[matches-spartan-invalid=true]:ring-0"
+          />
+        </div>
+
+        <!-- Precio y Categoría -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="prodPrecio" class="form-label text-sm font-medium text-slate-700">
+              Precio (S/)
+            </label>
+            <input
+              hlmInput
+              id="prodPrecio"
+              type="number"
+              step="0.01"
+              [formField]="productoForm.precio"
+              placeholder="0.00"
+              class="form-input rounded-xl focus-visible:ring-0 data-[matches-spartan-invalid=true]:border-red-400 data-[matches-spartan-invalid=true]:ring-0"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="prodCategoria" class="form-label text-sm font-medium text-slate-700">
+              Categoría (opcional)
+            </label>
+            <select
+              id="prodCategoria"
+              [value]="_model().categoriaId"
+              (change)="_model.update((m) => ({ ...m, categoriaId: $any($event.target).value }))"
+              class="form-input rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-slate-400"
+            >
+              <option value="">Sin categoría</option>
+              @for (cat of categorias(); track cat.id) {
+                <option [value]="cat.id">{{ cat.nombre }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <!-- Descripción corta -->
+        <div class="form-group">
+          <label for="prodDesc" class="form-label text-sm font-medium text-slate-700">
+            Descripción corta (opcional)
+          </label>
+          <textarea
+            id="prodDesc"
+            rows="2"
+            [value]="_model().descripcionCorta"
+            (input)="_model.update((m) => ({ ...m, descripcionCorta: $any($event.target).value }))"
+            placeholder="Breve detalle del producto..."
+            class="form-textarea rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-slate-400"
+          ></textarea>
+        </div>
+
+        <!-- Sección desplegable: detalles opcionales -->
+        <div class="extras-box rounded-xl border border-slate-200 bg-slate-50/60">
+          <button
+            type="button"
+            class="extras-toggle text-sm font-medium text-slate-700"
+            (click)="mostrarDetalles.set(!mostrarDetalles())"
+          >
+            <span>Tallas, colores y detalles adicionales (opcional)</span>
+            <ng-icon
+              name="lucideChevronDown"
+              class="chevron-icon size-4 text-slate-500"
+              [class.is-rotated]="mostrarDetalles()"
+            />
+          </button>
+
+          <div class="extras-collapse" [class.is-open]="mostrarDetalles()">
+            <div class="extras-inner">
+              <div class="extras-content">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="prodTallas" class="form-label text-xs font-medium text-slate-600">
+                      Tallas
+                    </label>
+                    <input
+                      hlmInput
+                      id="prodTallas"
+                      type="text"
+                      [formField]="productoForm.tallas"
+                      placeholder="Ej. S, M, L, XL"
+                      class="form-input rounded-xl bg-white focus-visible:ring-0"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="prodColores" class="form-label text-xs font-medium text-slate-600">
+                      Colores
+                    </label>
+                    <input
+                      hlmInput
+                      id="prodColores"
+                      type="text"
+                      [formField]="productoForm.colores"
+                      placeholder="Ej. Negro, Beige"
+                      class="form-input rounded-xl bg-white focus-visible:ring-0"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="prodMedidas" class="form-label text-xs font-medium text-slate-600">
+                      Medidas
+                    </label>
+                    <input
+                      hlmInput
+                      id="prodMedidas"
+                      type="text"
+                      [formField]="productoForm.medidas"
+                      placeholder="Ej. 30 x 40 cm"
+                      class="form-input rounded-xl bg-white focus-visible:ring-0"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="prodMaterial" class="form-label text-xs font-medium text-slate-600">
+                      Material
+                    </label>
+                    <input
+                      hlmInput
+                      id="prodMaterial"
+                      type="text"
+                      [formField]="productoForm.material"
+                      placeholder="Ej. Algodón, Cuero"
+                      class="form-input rounded-xl bg-white focus-visible:ring-0"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="prodSabores" class="form-label text-xs font-medium text-slate-600">
+                      Sabores
+                    </label>
+                    <input
+                      hlmInput
+                      id="prodSabores"
+                      type="text"
+                      [formField]="productoForm.sabores"
+                      placeholder="Ej. Chocolate, Fresa, Vainilla"
+                      class="form-input rounded-xl bg-white focus-visible:ring-0"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="prodTamanos" class="form-label text-xs font-medium text-slate-600">
+                      Tamaños
+                    </label>
+                    <input
+                      hlmInput
+                      id="prodTamanos"
+                      type="text"
+                      [formField]="productoForm.tamanos"
+                      placeholder="Ej. Personal, Mediano, Familiar"
+                      class="form-input rounded-xl bg-white focus-visible:ring-0"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group no-margin-bottom">
+                  <label for="prodExtra" class="form-label text-xs font-medium text-slate-600">
+                    Detalles extra
+                  </label>
+                  <input
+                    hlmInput
+                    id="prodExtra"
+                    type="text"
+                    [formField]="productoForm.detallesExtra"
+                    placeholder="Ej. Sabores, garantía, presentación..."
+                    class="form-input rounded-xl bg-white focus-visible:ring-0"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="modal-actions">
+        <button
+          type="button"
+          hlmBtn
+          variant="outline"
+          class="action-btn"
+          (click)="cerrar.emit()"
+          [disabled]="guardando()"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          hlmBtn
+          class="action-btn"
+          [disabled]="productoForm.nombre().invalid() || productoForm.precio().invalid() || guardando()"
+        >
+          @if (guardando()) {
+            <ng-icon name="lucideLoader2" class="size-4 animate-spin" />
+            Guardando...
+          } @else {
+            {{ productoEditar() ? 'Guardar cambios' : 'Crear producto' }}
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -72,3 +72,14 @@
     (guardar)="onGuardarPerfil($event)"
   />
 }
+
+@if (modalProductoAbierto())
+{
+  <app-producto-form-modal
+    [productoEditar]="productoSeleccionado()"
+    [categorias]="categorias()"
+    [guardando]="guardandoProducto()"
+    (cerrar)="cerrarModalProducto()"
+    (guardar)="onGuardarProducto($event)"
+  />
+}

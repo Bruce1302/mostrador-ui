@@ -17,6 +17,7 @@ import {
   GuardarPerfilPayload,
   TiendaPerfilModal,
 } from '../../components/tienda-perfil-modal/tienda-perfil-modal';
+import { GuardarProductoPayload, ProductoFormModal } from '../../components/producto-form-modal/producto-form-modal';
 
 @Component({
   imports: [
@@ -27,6 +28,7 @@ import {
     CategoriaFormModal,
     FiltrosModal,
     TiendaPerfilModal,
+    ProductoFormModal,
   ],
   selector: 'app-dashboard-layout',
   styleUrl: './dashboard-layout.css',
@@ -63,6 +65,10 @@ export class DashboardLayout implements OnInit {
     destacado: null,
     orden: 'recientes',
   });
+
+  readonly modalProductoAbierto = signal<boolean>(false);
+  readonly productoSeleccionado = signal<Producto | null>(null);
+  readonly guardandoProducto = signal<boolean>(false);
 
   ngOnInit(): void {
     this.tiendaService.obtenerMiTienda().subscribe();
@@ -164,10 +170,6 @@ export class DashboardLayout implements OnInit {
     });
   }
 
-  onCrearProducto(): void {
-    console.log('Abrir modal crear producto');
-  }
-
   cargarProductos(page = 0): void {
     this.cargandoProductos.set(true);
     const f = this.filtrosProductos();
@@ -202,10 +204,6 @@ export class DashboardLayout implements OnInit {
     this.productoService.cambiarDestacado(evento.producto.id, evento.valor).subscribe();
   }
 
-  onEditarProducto(producto: Producto): void {
-    console.log('Abrir modal editar producto:', producto);
-  }
-
   onEliminarProducto(producto: Producto): void {
     this.productoService.eliminarProducto(producto.id).subscribe();
   }
@@ -224,8 +222,7 @@ export class DashboardLayout implements OnInit {
     this.modalPerfilAbierto.set(false);
   }
 
-  onGuardarPerfil({ datos, logoFile }: GuardarPerfilPayload): void
-  {
+  onGuardarPerfil({ datos, logoFile }: GuardarPerfilPayload): void {
     this.guardandoPerfil.set(true);
 
     this.tiendaService.actualizarPerfil(datos).subscribe({
@@ -251,6 +248,44 @@ export class DashboardLayout implements OnInit {
       },
       error: () => {
         this.guardandoPerfil.set(false);
+      },
+    });
+  }
+
+  onCrearProducto(): void {
+    this.productoSeleccionado.set(null);
+    this.modalProductoAbierto.set(true);
+  }
+
+  onEditarProducto(producto: Producto): void {
+    this.productoSeleccionado.set(producto);
+    this.modalProductoAbierto.set(true);
+  }
+
+  cerrarModalProducto(): void {
+    if (this.guardandoProducto()) return;
+    this.modalProductoAbierto.set(false);
+    this.productoSeleccionado.set(null);
+  }
+
+  onGuardarProducto({ datos, nuevasImagenes }: GuardarProductoPayload): void {
+    this.guardandoProducto.set(true);
+    const editando = this.productoSeleccionado();
+
+    const peticion$ = editando
+      ? this.productoService.actualizarProducto(editando.id, datos, nuevasImagenes)
+      : this.productoService.crearProducto(datos, nuevasImagenes);
+
+    peticion$.subscribe({
+      next: () => {
+        this.guardandoProducto.set(false);
+        this.modalProductoAbierto.set(false);
+        this.productoSeleccionado.set(null);
+        this.cargarProductos(0);
+        toast.success(editando ? 'Producto actualizado' : 'Producto creado');
+      },
+      error: () => {
+        this.guardandoProducto.set(false);
       },
     });
   }
