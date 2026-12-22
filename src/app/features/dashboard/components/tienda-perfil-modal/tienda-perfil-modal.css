@@ -9,14 +9,28 @@
   padding: 1rem;
 }
 
-.modal-card
-{
+.modal-card {
   width: 100%;
   max-width: 36rem;
-  max-height: 90vh;
+  max-height: 90dvh;
   display: flex;
   flex-direction: column;
   padding: 1.5rem;
+  overflow: hidden;
+}
+
+.modal-card > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.25rem;
 }
 
 .modal-header
