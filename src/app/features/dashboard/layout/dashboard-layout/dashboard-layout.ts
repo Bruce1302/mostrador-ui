@@ -79,13 +79,15 @@ export class DashboardLayout implements OnInit {
   readonly itemAEliminar = signal<AccionEliminar | null>(null);
   readonly eliminandoItem = signal<boolean>(false);
 
-  ngOnInit(): void {
+  ngOnInit(): void
+  {
     this.tiendaService.obtenerMiTienda().subscribe();
     this.categoriaService.listarCategorias().subscribe();
     this.cargarProductos(0);
   }
 
-  copiarLinkTienda(): void {
+  copiarLinkTienda(): void
+  {
     const slug = this.tienda()?.slug;
     if (!slug) return;
 
@@ -95,19 +97,22 @@ export class DashboardLayout implements OnInit {
     });
   }
 
-  verVitrina(): void {
+  verVitrina(): void
+  {
     const slug = this.tienda()?.slug;
     if (!slug) return;
     window.open(`/${slug}`, '_blank');
   }
 
-  cerrarSesion(): void {
+  cerrarSesion(): void
+  {
     this.tiendaService.limpiarEstado();
     this.authService.logout();
     this.router.navigate(['/dashboard/login']);
   }
 
-  onBuscar(termino: string): void {
+  onBuscar(termino: string): void
+  {
     this.terminoBusqueda.set(termino);
     clearTimeout(this.searchTimeout);
 
