@@ -1,0 +1,220 @@
+<div
+  class="modal-backdrop bg-slate-900/55 backdrop-blur-xs"
+  (click)="cerrar.emit()"
+>
+  @let p = producto();
+
+  <div
+    class="modal-card rounded-2xl border border-slate-200/80 bg-white shadow-2xl"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Botón cerrar flotante -->
+    <button
+      type="button"
+      hlmBtn
+      variant="ghost"
+      size="icon"
+      class="modal-close rounded-full bg-white/90 text-slate-600 shadow-sm hover:bg-slate-100 hover:text-slate-900"
+      (click)="cerrar.emit()"
+      aria-label="Cerrar detalle"
+    >
+      <ng-icon name="lucideX" class="size-4" />
+    </button>
+
+    <div class="modal-grid">
+      <!-- Columna izquierda / arriba en móvil: Carrusel de fotos -->
+      <div class="gallery-col bg-slate-100">
+        @if (imagenActiva(); as src) {
+          <img [src]="src" [alt]="p.nombre" class="gallery-img" />
+        } @else {
+          <div class="gallery-empty text-slate-400">
+            <ng-icon name="lucideImageOff" class="size-10" />
+            <span class="text-sm">Sin imagen</span>
+          </div>
+        }
+
+        @if (totalImagenes() > 1) {
+          <button
+            type="button"
+            class="carousel-btn carousel-prev rounded-full bg-white/90 text-slate-800 shadow-md hover:bg-white"
+            (click)="anteriorImagen()"
+            aria-label="Foto anterior"
+          >
+            <ng-icon name="lucideChevronLeft" class="size-5" />
+          </button>
+
+          <button
+            type="button"
+            class="carousel-btn carousel-next rounded-full bg-white/90 text-slate-800 shadow-md hover:bg-white"
+            (click)="siguienteImagen()"
+            aria-label="Foto siguiente"
+          >
+            <ng-icon name="lucideChevronRight" class="size-5" />
+          </button>
+
+          <div class="carousel-dots">
+            @for (img of imagenes(); track img; let i = $index) {
+              <button
+                type="button"
+                class="dot rounded-full transition-all"
+                [class.is-active]="i === indiceActual()"
+                (click)="irAImagen(i)"
+                [attr.aria-label]="'Ver foto ' + (i + 1)"
+              ></button>
+            }
+          </div>
+
+          <span class="carousel-counter rounded-full bg-slate-900/65 px-2.5 py-0.5 text-xs font-medium text-white">
+            {{ indiceActual() + 1 }} / {{ totalImagenes() }}
+          </span>
+        }
+      </div>
+
+      <!-- Columna derecha / abajo en móvil: Detalles con scroll automático -->
+      <div class="details-col">
+        <div class="details-scroll">
+          <!-- Badges de estado y categoría -->
+          <div class="badges-row">
+            @if (p.categoriaNombre) {
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                {{ p.categoriaNombre }}
+              </span>
+            }
+
+            <span
+              class="rounded-full px-2.5 py-0.5 text-xs font-medium"
+              [class]="p.disponible ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'"
+            >
+              {{ p.disponible ? 'Disponible' : 'Agotado' }}
+            </span>
+
+            @if (p.destacado) {
+              <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+                <ng-icon name="lucideStar" class="size-3" />
+                Destacado
+              </span>
+            }
+          </div>
+
+          <!-- Nombre y precio -->
+          <h2 class="text-xl font-bold leading-snug text-slate-900 md:text-2xl">
+            {{ p.nombre }}
+          </h2>
+
+          <p class="mt-2 text-2xl font-bold text-slate-900">
+            {{ p.precio | currency: 'PEN' : 'S/ ' : '1.2-2' }}
+          </p>
+
+          <!-- Descripción corta -->
+          @if (p.descripcionCorta?.trim()) {
+            <p class="mt-4 text-sm leading-relaxed text-slate-600">
+              {{ p.descripcionCorta }}
+            </p>
+          }
+
+          <!-- Atributos opcionales (solo se muestran si tienen valor) -->
+          @if (
+            p.tallas?.trim() ||
+            p.colores?.trim() ||
+            p.tamanos?.trim() ||
+            p.sabores?.trim() ||
+            p.medidas?.trim() ||
+            p.material?.trim() ||
+            p.detallesExtra?.trim()
+            ) {
+            <div class="specs-list mt-5 border-t border-slate-100 pt-4">
+              @if (p.tallas?.trim()) {
+                <div class="spec-item">
+                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Tallas
+                  </span>
+                  <span class="text-sm text-slate-800">{{ p.tallas }}</span>
+                </div>
+              }
+
+              @if (p.colores?.trim()) {
+                <div class="spec-item">
+                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Colores
+                  </span>
+                  <span class="text-sm text-slate-800">{{ p.colores }}</span>
+                </div>
+              }
+
+              @if (p.tamanos?.trim()) {
+                <div class="spec-item">
+                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Tamaños
+                  </span>
+                  <span class="text-sm text-slate-800">{{ p.tamanos }}</span>
+                </div>
+              }
+
+              @if (p.sabores?.trim()) {
+                <div class="spec-item">
+                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Sabores
+                  </span>
+                  <span class="text-sm text-slate-800">{{ p.sabores }}</span>
+                </div>
+              }
+
+              @if (p.medidas?.trim()) {
+                <div class="spec-item">
+                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Medidas
+                  </span>
+                  <span class="text-sm text-slate-800">{{ p.medidas }}</span>
+                </div>
+              }
+
+              @if (p.material?.trim()) {
+                <div class="spec-item">
+                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Material
+                  </span>
+                  <span class="text-sm text-slate-800">{{ p.material }}</span>
+                </div>
+              }
+
+              @if (p.detallesExtra?.trim()) {
+                <div class="spec-item">
+                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Detalles adicionales
+                  </span>
+                  <span class="text-sm whitespace-pre-line text-slate-800">{{ p.detallesExtra }}</span>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Pie fijo dentro de la columna de detalles -->
+        <div class="details-footer border-t border-slate-100 bg-white">
+          @if (modo() === 'vitrina' && urlWhatsapp(); as waLink) {
+            <a
+              [href]="waLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              hlmBtn
+              class="footer-btn w-full rounded-xl bg-emerald-600 text-white hover:bg-emerald-700"
+            >
+              <ng-icon name="lucideMessageCircle" class="size-4" />
+              <span>{{ p.disponible ? 'Consultar / Pedir por WhatsApp' : 'Consultar disponibilidad' }}</span>
+            </a>
+          } @else {
+            <button
+              type="button"
+              hlmBtn
+              variant="outline"
+              class="footer-btn w-full rounded-xl border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+              (click)="cerrar.emit()"
+            >
+              Cerrar
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

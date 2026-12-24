@@ -19,6 +19,7 @@ import {
 } from '../../components/tienda-perfil-modal/tienda-perfil-modal';
 import { GuardarProductoPayload, ProductoFormModal } from '../../components/producto-form-modal/producto-form-modal';
 import { ConfirmarEliminarModal } from '../../components/confirmar-eliminar-modal/confirmar-eliminar-modal';
+import { ProductoDetalleModal } from '../../../../shared/components/producto-detalle-modal/producto-detalle-modal';
 
 type AccionEliminar =
   | { tipo: 'producto'; id: string; nombre: string }
@@ -35,6 +36,7 @@ type AccionEliminar =
     TiendaPerfilModal,
     ProductoFormModal,
     ConfirmarEliminarModal,
+    ProductoDetalleModal,
   ],
   selector: 'app-dashboard-layout',
   styleUrl: './dashboard-layout.css',
@@ -78,16 +80,15 @@ export class DashboardLayout implements OnInit {
 
   readonly itemAEliminar = signal<AccionEliminar | null>(null);
   readonly eliminandoItem = signal<boolean>(false);
+  readonly productoDetalle = signal<Producto | null>(null);
 
-  ngOnInit(): void
-  {
+  ngOnInit(): void {
     this.tiendaService.obtenerMiTienda().subscribe();
     this.categoriaService.listarCategorias().subscribe();
     this.cargarProductos(0);
   }
 
-  copiarLinkTienda(): void
-  {
+  copiarLinkTienda(): void {
     const slug = this.tienda()?.slug;
     if (!slug) return;
 
@@ -97,22 +98,19 @@ export class DashboardLayout implements OnInit {
     });
   }
 
-  verVitrina(): void
-  {
+  verVitrina(): void {
     const slug = this.tienda()?.slug;
     if (!slug) return;
     window.open(`/${slug}`, '_blank');
   }
 
-  cerrarSesion(): void
-  {
+  cerrarSesion(): void {
     this.tiendaService.limpiarEstado();
     this.authService.logout();
     this.router.navigate(['/dashboard/login']);
   }
 
-  onBuscar(termino: string): void
-  {
+  onBuscar(termino: string): void {
     this.terminoBusqueda.set(termino);
     clearTimeout(this.searchTimeout);
 

@@ -37,6 +37,7 @@ export class ProductosGrid {
   readonly editarProducto = output<Producto>();
   readonly eliminarProducto = output<Producto>();
   readonly cambiarPagina = output<number>();
+  readonly verDetalle = output<Producto>();
 
   readonly paginas = computed<(number | 'ellipsis')[]>(() => {
     const info = this.paginacion();

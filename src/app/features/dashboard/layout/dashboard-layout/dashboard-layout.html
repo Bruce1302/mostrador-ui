@@ -40,6 +40,7 @@
       (editarProducto)="onEditarProducto($event)"
       (eliminarProducto)="pedirEliminarProducto($event)"
       (cambiarPagina)="onCambiarPagina($event)"
+      (verDetalle)="productoDetalle.set($event)"
     />
   </main>
 </div>
@@ -97,5 +98,14 @@
     [eliminando]="eliminandoItem()"
     (cerrar)="cerrarModalEliminar()"
     (confirmar)="confirmarEliminacion()"
+  />
+}
+
+@if (productoDetalle(); as detalle)
+{
+  <app-producto-detalle-modal
+    [producto]="detalle"
+    modo="dashboard"
+    (cerrar)="productoDetalle.set(null)"
   />
 }

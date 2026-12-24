@@ -11,7 +11,7 @@
       @for (producto of productos(); track producto.id) {
         <article class="producto-card bg-white/80">
           <!-- Imagen -->
-          <div class="card-media">
+          <div class="card-media cursor-pointer"  (click)="verDetalle.emit(producto)">
             @if (producto.imagenes.length > 0) {
               <img
                 [src]="producto.imagenes[0]"
@@ -29,7 +29,7 @@
           <!-- Datos básicos -->
           <div class="card-body">
             <div class="card-header">
-              <h3 class="card-title text-sm font-semibold text-slate-800">
+              <h3 class="card-title text-sm font-semibold text-slate-800 cursor-pointer hover:underline" (click)="verDetalle.emit(producto)">
                 {{ producto.nombre }}
               </h3>
               <span class="card-price text-sm font-bold text-slate-900">
