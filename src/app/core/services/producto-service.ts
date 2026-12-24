@@ -36,11 +36,9 @@ export class ProductoService {
       .set('page', String(filtros.page ?? 0))
       .set('size', String(filtros.size ?? 20));
 
-    if (filtros.categoriaId)
-      params = params.set('categoriaId', filtros.categoriaId);
+    if (filtros.categoriaId) params = params.set('categoriaId', filtros.categoriaId);
 
-    if (filtros.buscar?.trim())
-      params = params.set('buscar', filtros.buscar.trim());
+    if (filtros.buscar?.trim()) params = params.set('buscar', filtros.buscar.trim());
 
     if (filtros.disponible !== null && filtros.disponible !== undefined)
       params = params.set('disponible', String(filtros.disponible));
@@ -48,8 +46,7 @@ export class ProductoService {
     if (filtros.destacado !== null && filtros.destacado !== undefined)
       params = params.set('destacado', String(filtros.destacado));
 
-    if (filtros.sort)
-      params = params.set('sort', filtros.sort);
+    if (filtros.sort) params = params.set('sort', filtros.sort);
 
     return this.http.get<PageResponse<Producto>>(this.apiUrl, { params }).pipe(
       tap((respuesta) => {
@@ -77,9 +74,14 @@ export class ProductoService {
     );
   }
 
-  actualizarProducto(id: string, datos: ProductoRequest, archivosNuevos: File[] = []): Observable<Producto>
-  {
-    const formData = this.construirFormData(datos, archivosNuevos);
+  actualizarProducto(
+    id: string,
+    imagenesExistentes: string[],
+    datos: ProductoRequest,
+    archivosNuevos: File[] = [],
+  ): Observable<Producto> {
+    const payload = { ...datos, imagenes: imagenesExistentes };
+    const formData = this.construirFormData(payload, archivosNuevos);
 
     return this.http.put<Producto>(`${this.apiUrl}/${id}`, formData).pipe(
       tap((actualizado) => {
@@ -123,14 +125,12 @@ export class ProductoService {
     );
   }
 
-  limpiarEstado(): void
-  {
+  limpiarEstado(): void {
     this._productos.set([]);
     this._paginacion.set({ size: 20, number: 0, totalElements: 0, totalPages: 0 });
   }
 
-  private construirFormData(datos: ProductoRequest, archivos: File[]): FormData
-  {
+  private construirFormData(datos: ProductoRequest, archivos: File[]): FormData {
     const formData = new FormData();
     const productoBlob = new Blob([JSON.stringify(datos)], {
       type: 'application/json',
@@ -138,8 +138,7 @@ export class ProductoService {
 
     formData.append('producto', productoBlob);
 
-    for (const archivo of archivos)
-      formData.append('files', archivo);
+    for (const archivo of archivos) formData.append('files', archivo);
 
     return formData;
   }

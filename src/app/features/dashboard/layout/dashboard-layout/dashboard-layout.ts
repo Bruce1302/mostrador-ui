@@ -272,12 +272,12 @@ export class DashboardLayout implements OnInit {
     this.productoSeleccionado.set(null);
   }
 
-  onGuardarProducto({ datos, nuevasImagenes }: GuardarProductoPayload): void {
+  onGuardarProducto({ datos, imagenesExistentes, nuevasImagenes }: GuardarProductoPayload): void {
     this.guardandoProducto.set(true);
     const editando = this.productoSeleccionado();
 
     const peticion$ = editando
-      ? this.productoService.actualizarProducto(editando.id, datos, nuevasImagenes)
+      ? this.productoService.actualizarProducto(editando.id, imagenesExistentes, datos, nuevasImagenes)
       : this.productoService.crearProducto(datos, nuevasImagenes);
 
     peticion$.subscribe({

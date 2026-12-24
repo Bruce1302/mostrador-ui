@@ -9,6 +9,7 @@ import { HlmInput } from '@spartan-ng/helm/input';
 export interface GuardarProductoPayload
 {
   datos: ProductoRequest;
+  imagenesExistentes: string[];
   nuevasImagenes: File[];
 }
 
@@ -162,7 +163,11 @@ export class ProductoFormModal {
     const m = this._model();
     const precioNumero = Number(m.precio);
 
-    if (!m.nombre.trim() || !m.precio.trim() || Number.isNaN(precioNumero) || precioNumero < 0) {
+    if (!m.nombre.trim() || !m.precio.trim() || Number.isNaN(precioNumero) || precioNumero < 0)  return;
+
+    if (this.totalImagenes() < 1)
+    {
+      this.errorImagenes.set('El producto debe tener al menos 1 imagen.');
       return;
     }
 
@@ -179,13 +184,12 @@ export class ProductoFormModal {
         tallas: m.tallas.trim() || null,
         colores: m.colores.trim() || null,
         medidas: m.medidas.trim() || null,
-        sabores: m.sabores.trim() || null,
-        tamanos: m.tamanos.trim() || null,
         material: m.material.trim() || null,
         detallesExtra: m.detallesExtra.trim() || null,
         disponible: editando?.disponible ?? true,
         destacado: editando?.destacado ?? false,
       },
+      imagenesExistentes: this.imagenesExistentes(),
       nuevasImagenes: this.nuevosArchivos(),
     });
   }

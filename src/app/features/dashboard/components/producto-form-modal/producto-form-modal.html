@@ -127,9 +127,11 @@
               (change)="_model.update((m) => ({ ...m, categoriaId: $any($event.target).value }))"
               class="form-input rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-slate-400"
             >
-              <option value="">Sin categoría</option>
+              <option value="" [selected]="!_model().categoriaId">Sin categoría</option>
               @for (cat of categorias(); track cat.id) {
-                <option [value]="cat.id">{{ cat.nombre }}</option>
+                <option [value]="cat.id" [selected]="cat.id === _model().categoriaId">
+                  {{ cat.nombre }}
+                </option>
               }
             </select>
           </div>
