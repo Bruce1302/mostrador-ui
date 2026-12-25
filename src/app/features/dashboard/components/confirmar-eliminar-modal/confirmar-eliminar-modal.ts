@@ -18,7 +18,8 @@ export class ConfirmarEliminarModal {
   readonly confirmar = output<void>();
   readonly cerrar = output<void>();
 
-  onBackdropClick(): void {
+  onBackdropClick(): void
+  {
     if (!this.eliminando()) {
       this.cerrar.emit();
     }

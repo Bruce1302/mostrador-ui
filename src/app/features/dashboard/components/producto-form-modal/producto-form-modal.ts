@@ -147,7 +147,8 @@ export class ProductoFormModal {
     inputEl.value = '';
   }
 
-  protected quitarImagenExistente(index: number): void {
+  protected quitarImagenExistente(index: number): void
+  {
     this.imagenesExistentes.update((actual) => actual.filter((_, i) => i !== index));
     this.errorImagenes.set('');
   }
