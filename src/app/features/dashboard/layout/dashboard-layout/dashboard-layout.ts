@@ -256,23 +256,27 @@ export class DashboardLayout implements OnInit {
     });
   }
 
-  onCrearProducto(): void {
+  onCrearProducto(): void
+  {
     this.productoSeleccionado.set(null);
     this.modalProductoAbierto.set(true);
   }
 
-  onEditarProducto(producto: Producto): void {
+  onEditarProducto(producto: Producto): void
+  {
     this.productoSeleccionado.set(producto);
     this.modalProductoAbierto.set(true);
   }
 
-  cerrarModalProducto(): void {
+  cerrarModalProducto(): void
+  {
     if (this.guardandoProducto()) return;
     this.modalProductoAbierto.set(false);
     this.productoSeleccionado.set(null);
   }
 
-  onGuardarProducto({ datos, imagenesExistentes, nuevasImagenes }: GuardarProductoPayload): void {
+  onGuardarProducto({ datos, imagenesExistentes, nuevasImagenes }: GuardarProductoPayload): void
+  {
     this.guardandoProducto.set(true);
     const editando = this.productoSeleccionado();
 
