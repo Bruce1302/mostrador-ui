@@ -4,11 +4,9 @@
 
     <input
       hlmInput
-      type="search"
-      [value]="termino()"
-      (input)="onInput($event)"
-      placeholder="Buscar producto..."
-      class="search-input bg-white/80"
+      type="text"
+      class="search-input h-11 w-full rounded-xl border border-white/100 bg-white/90 pl-10 pr-4 text-sm text-slate-800 placeholder:text-slate-400 focus-visible:ring-0"
+      placeholder="Buscar productos..."
     />
 
     @if (termino()) {
@@ -18,7 +16,7 @@
         aria-label="Limpiar búsqueda"
         class="clear-btn text-slate-400 hover:text-slate-700"
       >
-        <ng-icon name="lucideX" />
+        <ng-icon name="lucideX" class="search-icon pointer-events-none size-4" />
       </button>
     }
   </div>
@@ -28,7 +26,7 @@
     variant="outline"
     type="button"
     (click)="abrirFiltros.emit()"
-    class="filter-btn bg-white/80"
+    class="filter-btn bg-white/90 cursor-pointer"
   >
     <ng-icon name="lucideSlidersHorizontal" />
     <span class="filter-label">Filtros</span>
