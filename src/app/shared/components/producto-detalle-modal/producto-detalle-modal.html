@@ -1,11 +1,11 @@
 <div
-  class="modal-backdrop bg-slate-900/55 backdrop-blur-xs"
+  class="modal-backdrop bg-slate-900/10 backdrop-blur-sm"
   (click)="cerrar.emit()"
 >
   @let p = producto();
 
   <div
-    class="modal-card rounded-2xl border border-slate-200/80 bg-white shadow-2xl"
+    class="modal-card glass-modal rounded-3xl"
     (click)="$event.stopPropagation()"
   >
     <!-- Botón cerrar flotante -->
@@ -14,7 +14,7 @@
       hlmBtn
       variant="ghost"
       size="icon"
-      class="modal-close rounded-full bg-white/90 text-slate-600 shadow-sm hover:bg-slate-100 hover:text-slate-900"
+      class="modal-close cursor-pointer rounded-full border border-white/80 bg-white/75 text-slate-700 shadow-sm backdrop-blur-md hover:bg-white hover:text-slate-900"
       (click)="cerrar.emit()"
       aria-label="Cerrar detalle"
     >
@@ -23,11 +23,11 @@
 
     <div class="modal-grid">
       <!-- Columna izquierda / arriba en móvil: Carrusel de fotos -->
-      <div class="gallery-col bg-slate-100">
+      <div class="gallery-col bg-white/30">
         @if (imagenActiva(); as src) {
           <img [src]="src" [alt]="p.nombre" class="gallery-img" />
         } @else {
-          <div class="gallery-empty text-slate-400">
+          <div class="gallery-empty text-slate-500">
             <ng-icon name="lucideImageOff" class="size-10" />
             <span class="text-sm">Sin imagen</span>
           </div>
@@ -36,7 +36,7 @@
         @if (totalImagenes() > 1) {
           <button
             type="button"
-            class="carousel-btn carousel-prev rounded-full bg-white/90 text-slate-800 shadow-md hover:bg-white"
+            class="carousel-btn carousel-prev rounded-full border border-white/80 bg-white/80 text-slate-800 shadow-md backdrop-blur-md hover:bg-white"
             (click)="anteriorImagen()"
             aria-label="Foto anterior"
           >
@@ -45,7 +45,7 @@
 
           <button
             type="button"
-            class="carousel-btn carousel-next rounded-full bg-white/90 text-slate-800 shadow-md hover:bg-white"
+            class="carousel-btn carousel-next rounded-full border border-white/80 bg-white/80 text-slate-800 shadow-md backdrop-blur-md hover:bg-white"
             (click)="siguienteImagen()"
             aria-label="Foto siguiente"
           >
@@ -64,32 +64,32 @@
             }
           </div>
 
-          <span class="carousel-counter rounded-full bg-slate-900/65 px-2.5 py-0.5 text-xs font-medium text-white">
+          <span class="carousel-counter rounded-full bg-slate-900/55 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-md">
             {{ indiceActual() + 1 }} / {{ totalImagenes() }}
           </span>
         }
       </div>
 
       <!-- Columna derecha / abajo en móvil: Detalles con scroll automático -->
-      <div class="details-col">
+      <div class="details-col bg-white/30">
         <div class="details-scroll">
           <!-- Badges de estado y categoría -->
           <div class="badges-row">
             @if (p.categoriaNombre) {
-              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+              <span class="badge-primario rounded-full px-2.5 py-0.5 text-xs font-medium">
                 {{ p.categoriaNombre }}
               </span>
             }
 
             <span
               class="rounded-full px-2.5 py-0.5 text-xs font-medium"
-              [class]="p.disponible ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'"
+              [class]="p.disponible ? 'bg-green-200 text-emerald-800 border border-emerald-500/25' : 'bg-red-500/15 text-red-800 border border-red-500/25'"
             >
               {{ p.disponible ? 'Disponible' : 'Agotado' }}
             </span>
 
             @if (p.destacado) {
-              <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+              <span class="badge-destacado inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium">
                 <ng-icon name="lucideStar" class="size-3" />
                 Destacado
               </span>
@@ -101,13 +101,13 @@
             {{ p.nombre }}
           </h2>
 
-          <p class="mt-2 text-2xl font-bold text-slate-900">
+          <p class="mt-2 text-3xl font-bold text-[var(--color-primario)]">
             {{ p.precio | currency: 'PEN' : 'S/ ' : '1.2-2' }}
           </p>
 
           <!-- Descripción corta -->
           @if (p.descripcionCorta?.trim()) {
-            <p class="mt-4 text-sm leading-relaxed text-slate-600">
+            <p class="mt-4 text-sm leading-relaxed text-slate-800">
               {{ p.descripcionCorta }}
             </p>
           }
@@ -122,64 +122,100 @@
             p.material?.trim() ||
             p.detallesExtra?.trim()
             ) {
-            <div class="specs-list mt-5 border-t border-slate-100 pt-4">
+            <div class="specs-list mt-5 border-t border-white/90 pt-4">
               @if (p.tallas?.trim()) {
-                <div class="spec-item">
-                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <div class="spec-item rounded-xl border border-white/80 bg-white/50 px-3 py-2.5">
+                  <span class="text-xs font-semibold uppercase tracking-wide text-gray-950">
                     Tallas
                   </span>
-                  <span class="text-sm text-slate-800">{{ p.tallas }}</span>
+                  <div class="mt-1 flex flex-wrap gap-3.5">
+                    @for (opcion of dividirOpciones(p.tallas); track opcion) {
+                      <span class="option-pill rounded-xl px-2.5 py-0.5 text-2xs font-medium text-slate-800">
+                        {{ opcion }}
+                      </span>
+                    }
+                  </div>
                 </div>
               }
 
               @if (p.colores?.trim()) {
-                <div class="spec-item">
-                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <div class="spec-item rounded-xl border border-white/80 bg-white/50 px-3 py-2.5">
+                  <span class="text-xs font-semibold uppercase tracking-wide text-gray-950">
                     Colores
                   </span>
-                  <span class="text-sm text-slate-800">{{ p.colores }}</span>
+                  <div class="mt-1 flex flex-wrap gap-3.5">
+                    @for (opcion of dividirOpciones(p.colores); track opcion) {
+                      <span class="option-pill rounded-xl px-3.5 py-0.5 text-2xs font-medium text-slate-800">
+                        {{ opcion }}
+                      </span>
+                    }
+                  </div>
                 </div>
               }
 
               @if (p.tamanos?.trim()) {
-                <div class="spec-item">
-                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <div class="spec-item rounded-xl border border-white/80 bg-white/50 px-3 py-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wide text-gray-950">
                     Tamaños
                   </span>
-                  <span class="text-sm text-slate-800">{{ p.tamanos }}</span>
+                  <div class="mt-1 flex flex-wrap gap-3.5">
+                    @for (opcion of dividirOpciones(p.tamanos); track opcion) {
+                      <span class="option-pill rounded-xl px-3.5 py-0.5 text-2xs font-medium text-slate-800">
+                        {{ opcion }}
+                      </span>
+                    }
+                  </div>
                 </div>
               }
 
               @if (p.sabores?.trim()) {
-                <div class="spec-item">
-                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <div class="spec-item rounded-xl border border-white/80 bg-white/50 px-3 py-2">
+                  <span class="text-xs font-semibold uppercase tracking-wide text-gray-950">
                     Sabores
                   </span>
-                  <span class="text-sm text-slate-800">{{ p.sabores }}</span>
+                  <div class="mt-1 flex flex-wrap gap-3.5">
+                    @for (opcion of dividirOpciones(p.sabores); track opcion) {
+                      <span class="option-pill rounded-xl px-3.5 py-0.5 text-2xs font-medium text-slate-800">
+                        {{ opcion }}
+                      </span>
+                    }
+                  </div>
                 </div>
               }
 
               @if (p.medidas?.trim()) {
-                <div class="spec-item">
-                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <div class="spec-item rounded-xl border border-white/80 bg-white/50 px-3 py-2">
+                  <span class="text-xs font-semibold uppercase tracking-wide text-gray-950">
                     Medidas
                   </span>
-                  <span class="text-sm text-slate-800">{{ p.medidas }}</span>
+                  <div class="mt-1 flex flex-wrap gap-3.5">
+                    @for (opcion of dividirOpciones(p.medidas); track opcion) {
+                      <span class="option-pill rounded-xl px-3.5 py-0.5 text-2xs font-medium text-slate-800">
+                        {{ opcion }}
+                      </span>
+                    }
+                  </div>
                 </div>
               }
 
               @if (p.material?.trim()) {
-                <div class="spec-item">
-                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <div class="spec-item rounded-xl border border-white/80 bg-white/50 px-3 py-2">
+                  <span class="text-xs font-semibold uppercase tracking-wide text-gray-950">
                     Material
                   </span>
-                  <span class="text-sm text-slate-800">{{ p.material }}</span>
+                  <div class="mt-1 flex flex-wrap gap-3.5">
+                    @for (opcion of dividirOpciones(p.material); track opcion) {
+                      <span class="option-pill rounded-xl px-3.5 py-0.5 text-2xs font-medium text-slate-800">
+                        {{ opcion }}
+                      </span>
+                    }
+                  </div>
                 </div>
               }
 
               @if (p.detallesExtra?.trim()) {
-                <div class="spec-item">
-                  <span class="spec-label text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <div class="spec-item rounded-xl border border-white/80 bg-white/50 px-3 py-2">
+                  <span class="text-xs font-semibold uppercase tracking-wide text-gray-950">
                     Detalles adicionales
                   </span>
                   <span class="text-sm whitespace-pre-line text-slate-800">{{ p.detallesExtra }}</span>
@@ -190,14 +226,14 @@
         </div>
 
         <!-- Pie fijo dentro de la columna de detalles -->
-        <div class="details-footer border-t border-slate-100 bg-white">
+        <div class="details-footer border-none">
           @if (modo() === 'vitrina' && urlWhatsapp(); as waLink) {
             <a
               [href]="waLink"
               target="_blank"
               rel="noopener noreferrer"
               hlmBtn
-              class="footer-btn w-full rounded-xl bg-emerald-600 text-white hover:bg-emerald-700"
+              class="footer-btn w-full rounded-xl bg-emerald-600 text-white shadow-sm hover:bg-emerald-700"
             >
               <ng-icon name="lucideMessageCircle" class="size-4" />
               <span>{{ p.disponible ? 'Consultar / Pedir por WhatsApp' : 'Consultar disponibilidad' }}</span>
@@ -206,8 +242,7 @@
             <button
               type="button"
               hlmBtn
-              variant="outline"
-              class="footer-btn w-full rounded-xl border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+              class="footer-btn brand-btn mx-auto w-full max-w-2xs cursor-pointer rounded-xl"
               (click)="cerrar.emit()"
             >
               Cerrar

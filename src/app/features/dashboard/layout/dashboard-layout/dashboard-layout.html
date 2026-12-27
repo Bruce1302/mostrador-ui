@@ -105,7 +105,8 @@
 {
   <app-producto-detalle-modal
     [producto]="detalle"
-    modo="dashboard"
+    modo="vitrina"
+    [whatsapp]="tienda()?.whatsapp ?? null"
     (cerrar)="productoDetalle.set(null)"
   />
 }

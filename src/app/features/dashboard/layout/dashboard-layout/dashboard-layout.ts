@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, effect, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { TiendaService } from '../../../../core/services/tienda-service';
 import { AuthService } from '../../../../core/services/auth-service';
@@ -20,6 +20,7 @@ import {
 import { GuardarProductoPayload, ProductoFormModal } from '../../components/producto-form-modal/producto-form-modal';
 import { ConfirmarEliminarModal } from '../../components/confirmar-eliminar-modal/confirmar-eliminar-modal';
 import { ProductoDetalleModal } from '../../../../shared/components/producto-detalle-modal/producto-detalle-modal';
+import { aplicarColoresTienda } from '../../../../shared/utils/theme-color.util';
 
 type AccionEliminar =
   | { tipo: 'producto'; id: string; nombre: string }
@@ -86,6 +87,15 @@ export class DashboardLayout implements OnInit {
     this.tiendaService.obtenerMiTienda().subscribe();
     this.categoriaService.listarCategorias().subscribe();
     this.cargarProductos(0);
+  }
+
+  constructor() {
+    effect(() => {
+      const t = this.tienda();
+      if (t) {
+        aplicarColoresTienda(t.colorPrimario, t.colorSecundario);
+      }
+    });
   }
 
   copiarLinkTienda(): void {
@@ -256,32 +266,33 @@ export class DashboardLayout implements OnInit {
     });
   }
 
-  onCrearProducto(): void
-  {
+  onCrearProducto(): void {
     this.productoSeleccionado.set(null);
     this.modalProductoAbierto.set(true);
   }
 
-  onEditarProducto(producto: Producto): void
-  {
+  onEditarProducto(producto: Producto): void {
     this.productoSeleccionado.set(producto);
     this.modalProductoAbierto.set(true);
   }
 
-  cerrarModalProducto(): void
-  {
+  cerrarModalProducto(): void {
     if (this.guardandoProducto()) return;
     this.modalProductoAbierto.set(false);
     this.productoSeleccionado.set(null);
   }
 
-  onGuardarProducto({ datos, imagenesExistentes, nuevasImagenes }: GuardarProductoPayload): void
-  {
+  onGuardarProducto({ datos, imagenesExistentes, nuevasImagenes }: GuardarProductoPayload): void {
     this.guardandoProducto.set(true);
     const editando = this.productoSeleccionado();
 
     const peticion$ = editando
-      ? this.productoService.actualizarProducto(editando.id, imagenesExistentes, datos, nuevasImagenes)
+      ? this.productoService.actualizarProducto(
+          editando.id,
+          imagenesExistentes,
+          datos,
+          nuevasImagenes,
+        )
       : this.productoService.crearProducto(datos, nuevasImagenes);
 
     peticion$.subscribe({

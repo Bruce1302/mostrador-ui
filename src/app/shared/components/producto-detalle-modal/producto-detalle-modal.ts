@@ -64,4 +64,13 @@ export class ProductoDetalleModal {
   irAImagen(index: number): void {
     this.indiceActual.set(index);
   }
+
+  protected dividirOpciones(valor?: string | null): string[]
+  {
+    if (!valor?.trim()) return [];
+    return valor
+      .split(',')
+      .map((item) => item.trim())
+      .filter((item) => item.length > 0);
+  }
 }
