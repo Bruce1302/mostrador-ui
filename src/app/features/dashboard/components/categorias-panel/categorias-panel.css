@@ -20,7 +20,7 @@
 
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--color-primario) 7%, rgba(255, 255, 255, 0.45)) 0%,
+    color-mix(in srgb, var(--color-primario) 5%, rgba(255, 255, 255, 0.45)) 0%,
     rgba(255, 255, 255, 0.35) 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.82);
