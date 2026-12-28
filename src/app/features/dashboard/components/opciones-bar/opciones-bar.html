@@ -1,7 +1,7 @@
-<div class="opciones-container">
+<div class="opciones-container glass-panel">
   <button type="button" class="action-item" (click)="crearProducto.emit()">
     <ng-icon name="lucidePlus" class="action-icon" />
-    <span class="action-label">Crear</span>
+    <span class="action-label">Crear Prod.</span>
   </button>
 
   <button type="button" class="action-item" (click)="copiarLink.emit()">
@@ -18,6 +18,8 @@
     <ng-icon name="lucideSettings" class="action-icon" />
     <span class="action-label">Perfil</span>
   </button>
+
+  <div class="opciones-divider" aria-hidden="true"></div>
 
   <button type="button" class="action-item action-logout" (click)="cerrarSesion.emit()">
     <ng-icon name="lucideLogOut" class="action-icon" />
