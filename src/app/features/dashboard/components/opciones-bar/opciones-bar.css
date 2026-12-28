@@ -21,10 +21,10 @@
   /* Glass fino que se tiñe suavemente con el color de la tienda */
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--color-primario) 7%, rgba(255, 255, 255, 0.45)) 0%,
+    color-mix(in srgb, var(--color-primario) 10%, rgba(255, 255, 255, 0.45)) 0%,
     rgba(255, 255, 255, 0.35) 100%
   );
-  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  border: 2px solid rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(6px) saturate(120%);
   -webkit-backdrop-filter: blur(16px) saturate(120%);
   box-shadow:
@@ -74,7 +74,7 @@
 /* Hover: icono y texto iluminados en blanco tipo vidrio */
 .action-item:hover
 {
-  background: color-mix(in srgb, var(--color-primario) 55%, rgba(255, 255, 255, 0.28));
+  background: color-mix(in srgb, var(--color-primario) 75%, rgba(255, 255, 255, 0.28));
   border-color: rgba(255, 255, 255, 0.65);
   color: #ffffff;
   box-shadow:
