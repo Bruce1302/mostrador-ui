@@ -1,10 +1,10 @@
-<section class="panel-container" aria-label="Categorías">
-  <h2 class="panel-title text-xs font-semibold uppercase tracking-wide text-slate-500">
+<section class="panel-container glass-panel" aria-label="Categorías">
+  <h2 class="panel-title text-xs font-semibold uppercase tracking-wide text-gray-900">
     Categorías
   </h2>
 
   <ul class="categorias-list">
-    <li class="categoria-item">
+    <li class="categoria-item" [class.item-activo]="categoriaActivaId() === null">
       <button
         type="button"
         class="categoria-btn"
@@ -29,7 +29,7 @@
         <div class="categoria-acciones">
           <button
             type="button"
-            class="accion-icon-btn text-slate-500 hover:text-slate-900"
+            class="accion-icon-btn accion-editar"
             aria-label="Editar categoría"
             (click)="onEditar($event, categoria)"
           >
@@ -38,7 +38,7 @@
 
           <button
             type="button"
-            class="accion-icon-btn text-slate-500 hover:text-red-600"
+            class="accion-icon-btn accion-eliminar"
             aria-label="Eliminar categoría"
             (click)="onEliminar($event, categoria)"
           >
@@ -58,7 +58,7 @@
       hlmBtn
       variant="outline"
       type="button"
-      class="agregar-btn bg-white/80"
+      class="agregar-btn cursor-pointer"
       (click)="agregarCategoria.emit()"
     >
       <ng-icon name="lucidePlus" />
