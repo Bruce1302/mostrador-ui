@@ -76,13 +76,13 @@
           <!-- Badges de estado y categoría -->
           <div class="badges-row">
             @if (p.categoriaNombre) {
-              <span class="badge-primario rounded-full px-2.5 py-0.5 text-xs font-medium">
+              <span class="badge-primario rounded-full px-2.5 py-1.5 text-xs font-medium">
                 {{ p.categoriaNombre }}
               </span>
             }
 
             <span
-              class="rounded-full px-2.5 py-0.5 text-xs font-medium"
+              class="rounded-full px-2.5 py-1.5 text-xs font-medium"
               [class]="p.disponible ? 'bg-green-200 text-emerald-800 border border-emerald-500/25' : 'bg-red-500/15 text-red-800 border border-red-500/25'"
             >
               {{ p.disponible ? 'Disponible' : 'Agotado' }}
@@ -97,17 +97,17 @@
           </div>
 
           <!-- Nombre y precio -->
-          <h2 class="text-xl font-bold leading-snug text-slate-900 md:text-2xl">
+          <h2 class="text-xl font-semibold leading-snug text-slate-900 md:text-3xl">
             {{ p.nombre }}
           </h2>
 
-          <p class="mt-2 text-3xl font-bold text-[var(--color-primario)]">
+          <p class="mt-4 text-5xl font-semibold text-[var(--color-primario)]">
             {{ p.precio | currency: 'PEN' : 'S/ ' : '1.2-2' }}
           </p>
 
           <!-- Descripción corta -->
           @if (p.descripcionCorta?.trim()) {
-            <p class="mt-4 text-sm leading-relaxed text-slate-800">
+            <p class="mt-4 text-sm leading-relaxed text-slate-900">
               {{ p.descripcionCorta }}
             </p>
           }
@@ -145,7 +145,15 @@
                   </span>
                   <div class="mt-1 flex flex-wrap gap-3.5">
                     @for (opcion of dividirOpciones(p.colores); track opcion) {
-                      <span class="option-pill rounded-xl px-3.5 py-0.5 text-2xs font-medium text-slate-800">
+                      @let hex = obtenerHexColor(opcion);
+                      <span class="option-pill inline-flex items-center gap-1.5 rounded-xl px-3.5 py-0.5 text-md text-slate-800">
+                        @if (hex) {
+                          <div
+                            class="size-3 shrink-0 rounded-full border border-slate-900/15 shadow-inner"
+                            [style.background-color]="hex"
+                            aria-hidden="true"
+                          ></div>
+                        }
                         {{ opcion }}
                       </span>
                     }
@@ -233,7 +241,7 @@
               target="_blank"
               rel="noopener noreferrer"
               hlmBtn
-              class="footer-btn w-full rounded-xl bg-emerald-600 text-white shadow-sm hover:bg-emerald-700"
+              class="footer-btn w-full rounded-xl bg-green-600 text-white shadow-sm "
             >
               <ng-icon name="lucideMessageCircle" class="size-4" />
               <span>{{ p.disponible ? 'Consultar / Pedir por WhatsApp' : 'Consultar disponibilidad' }}</span>

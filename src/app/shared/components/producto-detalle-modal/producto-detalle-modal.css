@@ -1,3 +1,7 @@
+*
+{
+  font-family: 'Poppins', sans-serif;
+}
 .modal-backdrop
 {
   position: fixed;
@@ -196,14 +200,22 @@
   justify-content: center;
   gap: 0.5rem;
   height: 2.75rem;
+
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.footer-btn:hover
+{
+  box-shadow: 0 0 10px #6cce47;
 }
 
 .option-pill
 {
   /*background: color-mix(in srgb, var(--color-primario) 8%, rgba(255, 255, 255, 0.85));*/
   background-color: white;
-  border: 1px solid color-mix(in srgb, var(--color-primario) 70%, transparent);
-  color: var(--color-primario);
+  border: 1px solid color-mix(in srgb, var(--color-primario) 20%, transparent);
+  box-shadow: 0 0.125rem 0.25rem 0 color-mix(in srgb, var(--color-primario) 25%, transparent);
+
 }
 
 /* Móvil: fotos arriba, detalles abajo */
