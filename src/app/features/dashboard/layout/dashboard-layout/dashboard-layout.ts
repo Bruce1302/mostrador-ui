@@ -146,9 +146,10 @@ export class DashboardLayout implements OnInit {
     this.cargarProductos(0);
   }
 
-  onSeleccionarCategoria(id: string | null): void {
-    this.categoriaActivaId.set(id);
-    console.log('Categoría seleccionada:', id);
+  onSeleccionarCategoria(categoriaId: string | null): void
+  {
+    this.categoriaActivaId.set(categoriaId);
+    this.cargarProductos(0);
   }
 
   onAgregarCategoria(): void {
