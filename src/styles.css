@@ -4,7 +4,7 @@
 :root
 {
   --color-primario: #1c3b85;
-  --color-secundario: #f59e0b;
+  --color-secundario: rgb(245 93 11 / 0.88);
 }
 
 .glass-panel

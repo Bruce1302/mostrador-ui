@@ -1,15 +1,18 @@
-<div class="modal-backdrop bg-black/40 backdrop-blur-xs" (click)="cerrar.emit()">
+<div class="modal-backdrop" (click)="cerrar.emit()">
   <div
-    class="modal-card rounded-2xl border border-slate-200 bg-white shadow-xl"
+    class="modal-card"
     (click)="$event.stopPropagation()"
     role="dialog"
     aria-modal="true"
   >
     <!-- Encabezado -->
     <div class="modal-header">
-      <h2 class="text-lg font-semibold text-slate-900">
-        {{ categoriaEditar() ? 'Editar categoría' : 'Nueva categoría' }}
-      </h2>
+      <div class="header-title-wrap">
+        <span class="title-accent" aria-hidden="true"></span>
+        <h2 class="text-lg font-semibold text-slate-900">
+          {{ categoriaEditar() ? 'Editar categoría' : 'Nueva categoría' }}
+        </h2>
+      </div>
       <button
         type="button"
         hlmBtn
@@ -55,7 +58,7 @@
           type="button"
           hlmBtn
           variant="outline"
-          class="action-btn"
+          class="action-btn btn-cancelar"
           (click)="cerrar.emit()"
           [disabled]="guardando()"
         >
@@ -64,7 +67,7 @@
         <button
           type="submit"
           hlmBtn
-          class="action-btn"
+          class="action-btn btn-secundario"
           [disabled]="categoriaForm.nombre().invalid() || guardando()"
         >
           @if (guardando())
