@@ -1,19 +1,22 @@
-<div class="modal-backdrop bg-black/40 backdrop-blur-xs" (click)="cerrar.emit()">
+<div class="modal-backdrop" (click)="cerrar.emit()">
   <div
-    class="modal-card rounded-2xl border border-slate-200 bg-white shadow-xl"
+    class="modal-card"
     (click)="$event.stopPropagation()"
     role="dialog"
     aria-modal="true"
   >
     <!-- Encabezado -->
     <div class="modal-header">
-      <h2 class="text-lg font-semibold text-slate-900">Filtrar y ordenar</h2>
+      <div class="header-title-wrap">
+        <span class="title-accent" aria-hidden="true"></span>
+        <h2 class="text-lg font-semibold text-slate-900">Filtrar y ordenar</h2>
+      </div>
       <button
         type="button"
         hlmBtn
         variant="ghost"
         size="icon"
-        class="modal-close rounded-full"
+        class="modal-close rounded-full cursor-pointer"
         (click)="cerrar.emit()"
         aria-label="Cerrar modal"
       >
@@ -27,24 +30,24 @@
       <div class="chips-group">
         <button
           type="button"
-          class="chip-btn rounded-xl border text-sm font-medium transition-colors"
-          [class]="disponible() === null ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          class="chip-btn text-sm font-medium"
+          [class.is-active]="disponible() === null"
           (click)="disponible.set(null)"
         >
           Todos
         </button>
         <button
           type="button"
-          class="chip-btn rounded-xl border text-sm font-medium transition-colors"
-          [class]="disponible() === true ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          class="chip-btn text-sm font-medium"
+          [class.is-active]="disponible() === true"
           (click)="disponible.set(true)"
         >
           Disponibles
         </button>
         <button
           type="button"
-          class="chip-btn rounded-xl border text-sm font-medium transition-colors"
-          [class]="disponible() === false ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          class="chip-btn text-sm font-medium"
+          [class.is-active]="disponible() === false"
           (click)="disponible.set(false)"
         >
           Agotados
@@ -58,16 +61,16 @@
       <div class="chips-group">
         <button
           type="button"
-          class="chip-btn rounded-xl border text-sm font-medium transition-colors"
-          [class]="destacado() === null ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          class="chip-btn text-sm font-medium"
+          [class.is-active]="destacado() === null"
           (click)="destacado.set(null)"
         >
           Todos
         </button>
         <button
           type="button"
-          class="chip-btn rounded-xl border text-sm font-medium transition-colors"
-          [class]="destacado() === true ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          class="chip-btn text-sm font-medium"
+          [class.is-active]="destacado() === true"
           (click)="destacado.set(true)"
         >
           Solo destacados
@@ -81,27 +84,30 @@
       <div class="sort-group">
         <button
           type="button"
-          class="sort-btn rounded-xl border text-sm font-medium transition-colors"
-          [class]="orden() === 'recientes' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          class="sort-btn text-sm font-medium"
+          [class.is-active]="orden() === 'recientes'"
           (click)="orden.set('recientes')"
         >
-          Más recientes
+          <span>Más recientes</span>
+          <span class="sort-dot" aria-hidden="true"></span>
         </button>
         <button
           type="button"
-          class="sort-btn rounded-xl border text-sm font-medium transition-colors"
-          [class]="orden() === 'precio_asc' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          class="sort-btn text-sm font-medium"
+          [class.is-active]="orden() === 'precio_asc'"
           (click)="orden.set('precio_asc')"
         >
-          Precio: menor a mayor
+          <span>Precio: menor a mayor</span>
+          <span class="sort-dot" aria-hidden="true"></span>
         </button>
         <button
           type="button"
-          class="sort-btn rounded-xl border text-sm font-medium transition-colors"
-          [class]="orden() === 'precio_desc' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+          class="sort-btn text-sm font-medium"
+          [class.is-active]="orden() === 'precio_desc'"
           (click)="orden.set('precio_desc')"
         >
-          Precio: mayor a menor
+          <span>Precio: mayor a menor</span>
+          <span class="sort-dot" aria-hidden="true"></span>
         </button>
       </div>
     </div>
@@ -112,7 +118,7 @@
         type="button"
         hlmBtn
         variant="outline"
-        class="action-btn"
+        class="action-btn btn-cancelar"
         (click)="limpiar()"
       >
         <ng-icon name="lucideRotateCcw" class="size-4" />
@@ -121,7 +127,7 @@
       <button
         type="button"
         hlmBtn
-        class="action-btn"
+        class="action-btn btn-secundario"
         (click)="onAplicar()"
       >
         Aplicar filtros
