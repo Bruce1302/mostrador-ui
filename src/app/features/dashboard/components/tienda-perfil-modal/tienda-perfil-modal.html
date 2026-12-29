@@ -1,13 +1,16 @@
-<div class="modal-backdrop bg-black/40 backdrop-blur-xs" (click)="cerrar.emit()">
+<div class="modal-backdrop" (click)="cerrar.emit()">
   <div
-    class="modal-card rounded-2xl border border-slate-200 bg-white shadow-xl"
+    class="modal-card"
     (click)="$event.stopPropagation()"
     role="dialog"
     aria-modal="true"
   >
     <!-- Encabezado -->
     <div class="modal-header">
-      <h2 class="text-lg font-semibold text-slate-900">Perfil de la tienda</h2>
+      <div class="header-title-wrap">
+        <span class="title-accent" aria-hidden="true"></span>
+        <h2 class="text-lg font-semibold text-slate-900">Perfil de la tienda</h2>
+      </div>
       <button
         type="button"
         hlmBtn
@@ -25,7 +28,7 @@
       <div class="modal-body">
         <!-- Logo -->
         <div class="logo-row">
-          <div class="logo-preview rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="logo-preview">
             @if (logoPreview()) {
               <img [src]="logoPreview()" alt="Logo de la tienda" class="logo-img" />
             } @else {
@@ -143,7 +146,7 @@
               <input
                 type="color"
                 aria-label="Seleccionar color principal"
-                class="color-swatch rounded-xl border border-slate-200"
+                class="color-swatch"
                 [value]="_model().colorPrimario"
                 (input)="onColorChange('colorPrimario', $any($event.target).value)"
               />
@@ -167,7 +170,7 @@
               <input
                 type="color"
                 aria-label="Seleccionar color secundario"
-                class="color-swatch rounded-xl border border-slate-200"
+                class="color-swatch"
                 [value]="_model().colorSecundario"
                 (input)="onColorChange('colorSecundario', $any($event.target).value)"
               />
@@ -191,7 +194,7 @@
           type="button"
           hlmBtn
           variant="outline"
-          class="action-btn"
+          class="action-btn btn-cancelar"
           (click)="cerrar.emit()"
           [disabled]="guardando()"
         >
@@ -200,7 +203,7 @@
         <button
           type="submit"
           hlmBtn
-          class="action-btn"
+          class="action-btn btn-secundario"
           [disabled]="perfilForm.nombre().invalid() || perfilForm.slug().invalid() || perfilForm.whatsapp().invalid() || guardando()"
         >
           @if (guardando()) {
