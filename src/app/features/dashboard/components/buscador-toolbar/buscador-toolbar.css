@@ -38,6 +38,8 @@
   padding-left: 2.4rem;
   padding-right: 2.25rem;
   border-radius: 0.75rem;
+  border: 1px dashed var(--color-primario);
+
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
