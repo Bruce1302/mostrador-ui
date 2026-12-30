@@ -1,15 +1,18 @@
-<div class="modal-backdrop bg-black/40 backdrop-blur-xs" (click)="cerrar.emit()">
+<div class="modal-backdrop" (click)="cerrar.emit()">
   <div
-    class="modal-card rounded-2xl border border-slate-200 bg-white shadow-xl"
+    class="modal-card"
     (click)="$event.stopPropagation()"
     role="dialog"
     aria-modal="true"
   >
     <!-- Encabezado -->
     <div class="modal-header">
-      <h2 class="text-lg font-semibold text-slate-900">
-        {{ productoEditar() ? 'Editar producto' : 'Nuevo producto' }}
-      </h2>
+      <div class="header-title-wrap">
+        <span class="title-accent" aria-hidden="true"></span>
+        <h2 class="text-lg font-semibold text-slate-900">
+          {{ productoEditar() ? 'Editar producto' : 'Nuevo producto' }}
+        </h2>
+      </div>
       <button
         type="button"
         hlmBtn
@@ -29,12 +32,12 @@
         <div class="form-group">
           <div class="label-row">
             <span class="form-label text-sm font-medium text-slate-700">Fotos del producto</span>
-            <span class="text-xs text-slate-500">{{ totalImagenes() }} / 4</span>
+            <span class="text-xs font-medium text-slate-500">{{ totalImagenes() }} / 4</span>
           </div>
 
           <div class="images-grid">
             @for (url of imagenesExistentes(); track url; let i = $index) {
-              <div class="image-tile rounded-xl border border-slate-200 bg-slate-50">
+              <div class="image-tile">
                 <img [src]="url" alt="Foto del producto" class="image-thumb" />
                 <button
                   type="button"
@@ -48,7 +51,7 @@
             }
 
             @for (preview of previewsNuevos(); track preview; let i = $index) {
-              <div class="image-tile rounded-xl border border-slate-200 bg-slate-50">
+              <div class="image-tile">
                 <img [src]="preview" alt="Vista previa" class="image-thumb" />
                 <button
                   type="button"
@@ -62,10 +65,7 @@
             }
 
             @if (puedeAgregarImagenes()) {
-              <label
-                for="inputFotosProducto"
-                class="image-add-tile cursor-pointer rounded-xl border border-dashed border-slate-300 bg-slate-50 text-slate-500 transition-colors hover:border-slate-400 hover:bg-slate-100"
-              >
+              <label for="inputFotosProducto" class="image-add-tile cursor-pointer">
                 <ng-icon name="lucideImagePlus" class="size-5" />
                 <span class="text-xs font-medium">Subir</span>
               </label>
@@ -125,7 +125,7 @@
               id="prodCategoria"
               [value]="_model().categoriaId"
               (change)="_model.update((m) => ({ ...m, categoriaId: $any($event.target).value }))"
-              class="form-input rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-slate-400"
+              class="form-input form-select rounded-xl px-3 text-sm text-slate-900 outline-none"
             >
               <option value="" [selected]="!_model().categoriaId">Sin categoría</option>
               @for (cat of categorias(); track cat.id) {
@@ -148,18 +148,18 @@
             [value]="_model().descripcionCorta"
             (input)="_model.update((m) => ({ ...m, descripcionCorta: $any($event.target).value }))"
             placeholder="Breve detalle del producto..."
-            class="form-textarea rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-slate-400"
+            class="form-textarea rounded-xl p-3 text-sm text-slate-900 outline-none placeholder:text-slate-400"
           ></textarea>
         </div>
 
         <!-- Sección desplegable: detalles opcionales -->
-        <div class="extras-box rounded-xl border border-slate-200 bg-slate-50/60">
+        <div class="extras-box">
           <button
             type="button"
             class="extras-toggle text-sm font-medium text-slate-700"
             (click)="mostrarDetalles.set(!mostrarDetalles())"
           >
-            <span>Tallas, colores y detalles adicionales (opcional)</span>
+            <span>Llena las opciones que más se adecúen a tu producto.</span>
             <ng-icon
               name="lucideChevronDown"
               class="chevron-icon size-4 text-slate-500"
@@ -181,7 +181,7 @@
                       type="text"
                       [formField]="productoForm.tallas"
                       placeholder="Ej. S, M, L, XL"
-                      class="form-input rounded-xl bg-white focus-visible:ring-0"
+                      class="form-input rounded-xl focus-visible:ring-0"
                     />
                   </div>
                   <div class="form-group">
@@ -194,7 +194,7 @@
                       type="text"
                       [formField]="productoForm.colores"
                       placeholder="Ej. Negro, Beige"
-                      class="form-input rounded-xl bg-white focus-visible:ring-0"
+                      class="form-input rounded-xl focus-visible:ring-0"
                     />
                   </div>
                 </div>
@@ -210,7 +210,7 @@
                       type="text"
                       [formField]="productoForm.medidas"
                       placeholder="Ej. 30 x 40 cm"
-                      class="form-input rounded-xl bg-white focus-visible:ring-0"
+                      class="form-input rounded-xl focus-visible:ring-0"
                     />
                   </div>
                   <div class="form-group">
@@ -223,7 +223,7 @@
                       type="text"
                       [formField]="productoForm.material"
                       placeholder="Ej. Algodón, Cuero"
-                      class="form-input rounded-xl bg-white focus-visible:ring-0"
+                      class="form-input rounded-xl focus-visible:ring-0"
                     />
                   </div>
                 </div>
@@ -239,7 +239,7 @@
                       type="text"
                       [formField]="productoForm.sabores"
                       placeholder="Ej. Chocolate, Fresa, Vainilla"
-                      class="form-input rounded-xl bg-white focus-visible:ring-0"
+                      class="form-input rounded-xl focus-visible:ring-0"
                     />
                   </div>
                   <div class="form-group">
@@ -252,7 +252,7 @@
                       type="text"
                       [formField]="productoForm.tamanos"
                       placeholder="Ej. Personal, Mediano, Familiar"
-                      class="form-input rounded-xl bg-white focus-visible:ring-0"
+                      class="form-input rounded-xl focus-visible:ring-0"
                     />
                   </div>
                 </div>
@@ -267,7 +267,7 @@
                     type="text"
                     [formField]="productoForm.detallesExtra"
                     placeholder="Ej. Sabores, garantía, presentación..."
-                    class="form-input rounded-xl bg-white focus-visible:ring-0"
+                    class="form-input rounded-xl focus-visible:ring-0"
                   />
                 </div>
               </div>
@@ -282,7 +282,7 @@
           type="button"
           hlmBtn
           variant="outline"
-          class="action-btn"
+          class="action-btn btn-cancelar"
           (click)="cerrar.emit()"
           [disabled]="guardando()"
         >
@@ -291,7 +291,7 @@
         <button
           type="submit"
           hlmBtn
-          class="action-btn"
+          class="action-btn btn-secundario"
           [disabled]="productoForm.nombre().invalid() || productoForm.precio().invalid() || guardando()"
         >
           @if (guardando()) {
