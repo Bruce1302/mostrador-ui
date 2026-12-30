@@ -1,5 +1,17 @@
 <div class="dashboard-shell">
-  <div class="area-logo">Logo</div>
+  <div class="area-logo">
+    @if (tienda(); as t) {
+      <div class="logo-card" [title]="t.nombre">
+        @if (t.logoUrl) {
+          <img [src]="t.logoUrl" [alt]="'Logo de ' + t.nombre" class="logo-img" />
+        } @else {
+          <span class="logo-fallback">{{ t.nombre.charAt(0).toUpperCase() }}</span>
+        }
+      </div>
+    } @else {
+      <div class="logo-card logo-skeleton" aria-hidden="true"></div>
+    }
+  </div>
 
   <header class="area-search">
     <app-buscador-toolbar
