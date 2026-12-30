@@ -1,7 +1,7 @@
 <section class="grid-wrapper" aria-label="Lista de productos">
   @if (cargando())
   {
-    <div class="estado-box text-sm text-slate-500">
+    <div class="estado-box text-sm text-slate-600">
       Cargando productos...
     </div>
   }
@@ -9,9 +9,9 @@
   {
     <div class="productos-grid">
       @for (producto of productos(); track producto.id) {
-        <article class="producto-card bg-white/80">
+        <article class="producto-card">
           <!-- Imagen -->
-          <div class="card-media cursor-pointer"  (click)="verDetalle.emit(producto)">
+          <div class="card-media cursor-pointer" (click)="verDetalle.emit(producto)">
             @if (producto.imagenes.length > 0) {
               <img
                 [src]="producto.imagenes[0]"
@@ -29,35 +29,38 @@
           <!-- Datos básicos -->
           <div class="card-body">
             <div class="card-header">
-              <h3 class="card-title text-sm font-semibold text-slate-800 cursor-pointer hover:underline" (click)="verDetalle.emit(producto)">
+              <h3
+                class="card-title text-sm font-semibold text-slate-800 cursor-pointer"
+                (click)="verDetalle.emit(producto)"
+              >
                 {{ producto.nombre }}
               </h3>
-              <span class="card-price text-sm font-bold text-slate-900">
-                {{ producto.precio | currency: 'PEN' : 'symbol' : '1.2-2' }}
+              <span class="card-price text-sm font-bold">
+                S/.{{ producto.precio}}
               </span>
             </div>
 
             @if (producto.categoriaNombre) {
-              <span class="card-categoria text-xs text-slate-500">
+              <span class="card-categoria text-xs font-medium">
                 {{ producto.categoriaNombre }}
               </span>
             }
 
-            <!-- Switches rápidos -->
+            <!-- Switches rápidos (color secundario) -->
             <div class="card-toggles">
-              <label class="toggle-row text-xs text-slate-700" hlmLabel>
+              <label class="toggle-row text-xs font-medium text-slate-700" hlmLabel>
                 <span>Disponible</span>
                 <hlm-switch
-                  class="bg-slate-300 data-[state=checked]:bg-slate-900"
+                  class="bg-slate-300/80 data-[state=checked]:bg-[var(--color-secundario)] [&_hlm-switch-thumb]:bg-white [&_hlm-switch-thumb]:shadow-sm"
                   [checked]="producto.disponible"
                   (checkedChange)="toggleDisponible.emit({ producto, valor: $event })"
                 />
               </label>
 
-              <label class="toggle-row text-xs text-slate-700" hlmLabel>
+              <label class="toggle-row text-xs font-medium text-slate-700" hlmLabel>
                 <span>Destacado</span>
                 <hlm-switch
-                  class="bg-slate-300 data-[state=checked]:bg-slate-900"
+                  class="bg-slate-300/80 data-[state=checked]:bg-[var(--color-secundario)] [&_hlm-switch-thumb]:bg-white [&_hlm-switch-thumb]:shadow-sm"
                   [checked]="producto.destacado"
                   (checkedChange)="toggleDestacado.emit({ producto, valor: $event })"
                 />
@@ -72,10 +75,10 @@
               variant="outline"
               size="sm"
               type="button"
-              class="flex-1"
+              class="btn-editar flex-1 cursor-pointer"
               (click)="editarProducto.emit(producto)"
             >
-              <ng-icon name="lucidePencil" class="!size-4" />
+              <ng-icon name="lucidePencil" class="!size-3.5" />
               <span>Editar</span>
             </button>
 
@@ -84,16 +87,16 @@
               variant="outline"
               size="sm"
               type="button"
-              class="text-red-600 hover:text-red-700"
+              class="btn-eliminar cursor-pointer"
               aria-label="Eliminar producto"
               (click)="eliminarProducto.emit(producto)"
             >
-              <ng-icon name="lucideTrash2" class="!size-4" />
+              <ng-icon name="lucideTrash2" class="!size-3.5" />
             </button>
           </div>
         </article>
       } @empty {
-        <div class="estado-box empty-grid text-sm text-slate-500">
+        <div class="estado-box empty-grid text-sm text-slate-600">
           No hay productos para mostrar todavía.
         </div>
       }
@@ -102,12 +105,12 @@
     <!-- Paginación -->
     @if (paginacion(); as page) {
       @if (page.totalPages > 1) {
-        <nav hlmPagination aria-label="Paginación de productos" class="py-2">
+        <nav hlmPagination aria-label="Paginación de productos" class="pagination-glass py-1.5">
           <ul hlmPaginationContent>
             <li hlmPaginationItem>
               <hlm-pagination-previous
                 iconOnly="true"
-                class="cursor-pointer"
+                class="cursor-pointer rounded-full"
                 [class.pointer-events-none]="page.number === 0"
                 [class.opacity-50]="page.number === 0"
                 (click)="irAPagina(page.number - 1, $event)"
@@ -124,7 +127,8 @@
                   <button
                     hlmPaginationLink
                     type="button"
-                    class="cursor-pointer"
+                    class="cursor-pointer rounded-full"
+                    [class.page-btn-activa]="page.number === item"
                     [link]="undefined"
                     [isActive]="page.number === item"
                     (click)="irAPagina(item, $event)"
@@ -138,7 +142,7 @@
             <li hlmPaginationItem>
               <hlm-pagination-next
                 iconOnly="true"
-                class="cursor-pointer"
+                class="cursor-pointer rounded-full"
                 [class.pointer-events-none]="page.number >= page.totalPages - 1"
                 [class.opacity-50]="page.number >= page.totalPages - 1"
                 (click)="irAPagina(page.number + 1, $event)"

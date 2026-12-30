@@ -20,7 +20,6 @@ import { HlmLabel } from '@spartan-ng/helm/label';
     NgIcon,
     HlmButton,
     HlmSwitch,
-    CurrencyPipe,
     HlmLabel,
   ],
   selector: 'app-productos-grid',
