@@ -11,12 +11,22 @@
   height: 100dvh;
   overflow: hidden;
   padding-top: 1rem;
+
   /* Base neutra + halos sutiles adaptables a los colores de cualquier tienda */
-  background-color: #f4f7fe;
-  background-image: url('/images/starry-sky.svg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  /*background-color: #f4f7fe;*/
+  /*background-image: url('/images/starry-sky.svg');*/
+  /*background-size: cover;*/
+  /*background-position: center;*/
+  /*background-repeat: no-repeat;*/
+
+  min-height: 100dvh;
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--color-primario) 18%, transparent) 0%, transparent 22%),
+    radial-gradient(circle at 88% 15%, color-mix(in srgb, var(--color-secundario) 14%, transparent) 0%, transparent 38%),
+    radial-gradient(circle at 75% 88%, color-mix(in srgb, var(--color-primario) 14%, transparent) 0%, transparent 44%),
+    radial-gradient(circle at 18% 82%, color-mix(in srgb, var(--color-secundario) 10%, transparent) 0%, transparent 35%);
+  background-attachment: fixed;
 }
 
 .area-logo
