@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { Categoria } from '../../../../core/models/categoria.model';
+import { Categoria } from '../../../core/models/categoria.model';
 import { NgIcon } from '@ng-icons/core';
 import { HlmButton } from '@spartan-ng/helm/button';
 
