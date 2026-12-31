@@ -64,6 +64,7 @@ input[type='search']::-webkit-search-decoration {
   align-items: center;
   justify-content: center;
   padding: 0.2rem;
+  color: var(--color-primario);
   cursor: pointer;
 }
 

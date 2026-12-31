@@ -17,16 +17,14 @@ export class CategoriasPanel {
   readonly agregarCategoria = output<void>();
   readonly editarCategoria = output<Categoria>();
   readonly eliminarCategoria = output<Categoria>();
+  readonly modo = input<'dashboard' | 'vitrina'>('dashboard');
 
-
-  onEditar(evento: Event, categoria: Categoria): void
-  {
+  onEditar(evento: Event, categoria: Categoria): void {
     evento.stopPropagation();
     this.editarCategoria.emit(categoria);
   }
 
-  onEliminar(evento: Event, categoria: Categoria): void
-  {
+  onEliminar(evento: Event, categoria: Categoria): void {
     evento.stopPropagation();
     this.eliminarCategoria.emit(categoria);
   }

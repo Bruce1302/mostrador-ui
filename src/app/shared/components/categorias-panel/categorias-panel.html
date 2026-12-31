@@ -26,25 +26,28 @@
           <span class="categoria-nombre">{{ categoria.nombre }}</span>
         </button>
 
-        <div class="categoria-acciones">
-          <button
-            type="button"
-            class="accion-icon-btn accion-editar"
-            aria-label="Editar categoría"
-            (click)="onEditar($event, categoria)"
-          >
-            <ng-icon name="lucidePencil" />
-          </button>
+        @if (modo() === 'dashboard')
+        {
+          <div class="categoria-acciones">
+            <button
+              type="button"
+              class="accion-icon-btn accion-editar"
+              aria-label="Editar categoría"
+              (click)="onEditar($event, categoria)"
+            >
+              <ng-icon name="lucidePencil" />
+            </button>
 
-          <button
-            type="button"
-            class="accion-icon-btn accion-eliminar"
-            aria-label="Eliminar categoría"
-            (click)="onEliminar($event, categoria)"
-          >
-            <ng-icon name="lucideTrash2" />
-          </button>
-        </div>
+            <button
+              type="button"
+              class="accion-icon-btn accion-eliminar"
+              aria-label="Eliminar categoría"
+              (click)="onEliminar($event, categoria)"
+            >
+              <ng-icon name="lucideTrash2" />
+            </button>
+          </div>
+        }
       </li>
     } @empty {
       <li class="empty-state text-xs text-slate-400">
@@ -53,16 +56,18 @@
     }
   </ul>
 
-  <div class="panel-footer">
-    <button
-      hlmBtn
-      variant="outline"
-      type="button"
-      class="agregar-btn cursor-pointer"
-      (click)="agregarCategoria.emit()"
-    >
-      <ng-icon name="lucidePlus" />
-      <span class="agregar-label">Agregar categoría</span>
-    </button>
-  </div>
+  @if (modo() === 'dashboard') {
+    <div class="panel-footer">
+      <button
+        hlmBtn
+        variant="outline"
+        type="button"
+        class="agregar-btn cursor-pointer"
+        (click)="agregarCategoria.emit()"
+      >
+        <ng-icon name="lucidePlus" />
+        <span class="agregar-label">Agregar categoría</span>
+      </button>
+    </div>
+  }
 </section>
