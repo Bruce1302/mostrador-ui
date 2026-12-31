@@ -9,6 +9,7 @@ import {
   lucideChevronDown,
   lucideChevronLeft,
   lucideChevronRight,
+  lucideClock,
   lucideExternalLink,
   lucideEye,
   lucideEyeOff,
@@ -19,6 +20,7 @@ import {
   lucideLock,
   lucideLogIn,
   lucideLogOut,
+  lucideMapPin,
   lucideMessageCircle,
   lucidePencil,
   lucidePlus,
@@ -69,7 +71,8 @@ export const appConfig: ApplicationConfig = {
       lucideMessageCircle,
       lucideImagePlus,
       lucideChevronDown,
-
+      lucideClock,
+      lucideMapPin,
     }),
   ],
 };

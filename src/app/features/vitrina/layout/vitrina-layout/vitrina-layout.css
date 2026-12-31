@@ -1,0 +1,309 @@
+:host
+{
+  display: block;
+  min-height: 100dvh;
+}
+
+.vitrina-bg
+{
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+      ellipse 80% 55% at 0% 0%,
+      color-mix(in srgb, var(--color-primario, #0f172a) 16%, transparent) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 70% 50% at 100% 100%,
+      color-mix(in srgb, var(--color-secundario, #64748b) 14%, transparent) 0%,
+      transparent 60%
+    ),
+    #f8fafc;
+}
+
+.glass-card
+{
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.5) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--color-primario, #0f172a) 18%, transparent);
+}
+
+/* ===== Layout Escritorio ===== */
+.vitrina-shell
+{
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'logo search'
+    'info main'
+    'categorias main';
+  gap: 1rem 1.25rem;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: 1.25rem;
+  align-items: start;
+}
+
+.area-logo
+{
+  grid-area: logo;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.25rem;
+}
+
+.logo-img
+{
+  max-width: 100%;
+  max-height: 6rem;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px color-mix(in srgb, var(--color-primario, #0f172a) 20%, transparent));
+}
+
+.logo-fallback
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 1.25rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--color-primario, #0f172a);
+}
+
+.area-info
+{
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+}
+
+.tienda-meta
+{
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.meta-line
+{
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.78rem;
+  color: #334155;
+  min-width: 0;
+}
+
+.meta-icon
+{
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  color: var(--color-primario, #0f172a);
+}
+
+.whatsapp-btn
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 2.35rem;
+  padding-inline: 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #16a34a;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.whatsapp-btn:hover
+{
+  background-color: #15803d;
+  box-shadow: 0 6px 16px -4px rgba(22, 163, 74, 0.45);
+  transform: translateY(-1px);
+}
+
+.area-search
+{
+  grid-area: search;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-self: center;
+}
+
+.filtros-popover
+{
+  align-self: flex-end;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.9rem;
+}
+
+.filtro-check
+{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.area-categorias
+{
+  grid-area: categorias;
+  position: sticky;
+  top: 1rem;
+}
+
+.area-main
+{
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.slot-placeholder
+{
+  margin: 0;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  border: 1.5px dashed color-mix(in srgb, var(--color-primario, #0f172a) 30%, transparent);
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 0.85rem;
+  color: #475569;
+  text-align: center;
+}
+
+.estado-pantalla
+{
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.estado-card
+{
+  width: 100%;
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1.5rem;
+  border-radius: 1.5rem;
+  text-align: center;
+}
+
+.estado-icon
+{
+  font-size: 2.25rem;
+  color: var(--color-primario, #0f172a);
+}
+
+.estado-logo
+{
+  max-height: 4.5rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.estado-logo-fallback
+{
+  width: 4rem;
+  height: 4rem;
+  font-size: 1.6rem;
+}
+
+.whatsapp-btn-pill
+{
+  margin-top: 0.25rem;
+  padding-inline: 1.25rem;
+}
+
+/* ===== Layout Móvil ===== */
+@media (max-width: 768px)
+{
+  .vitrina-shell {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      'logo info'
+      'search search'
+      'categorias categorias'
+      'main main';
+    gap: 0.75rem;
+    padding: 0.85rem;
+  }
+
+  .logo-img
+  {
+    max-height: 3.1rem;
+    max-width: 4.25rem;
+  }
+
+  .logo-fallback
+  {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.9rem;
+    font-size: 1.3rem;
+  }
+
+  .area-info
+  {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.55rem 0.45rem 0.7rem;
+    border-radius: 1rem;
+    min-width: 0;
+  }
+
+  .whatsapp-btn
+  {
+    flex-shrink: 0;
+    width: 2.35rem;
+    padding-inline: 0;
+  }
+
+  .whatsapp-label
+  {
+    display: none;
+  }
+
+  .area-categorias
+  {
+    position: static;
+  }
+}
