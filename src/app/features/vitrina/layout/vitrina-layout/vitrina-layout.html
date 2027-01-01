@@ -91,18 +91,6 @@
           (abrirFiltros)="onToggleFiltros()"
         />
 
-        @if (mostrarFiltros()) {
-          <div class="filtros-popover glass-card">
-            <label class="filtro-check">
-              <input
-                type="checkbox"
-                [checked]="soloDisponibles()"
-                (change)="onToggleSoloDisponibles()"
-              />
-              <span>Solo productos disponibles</span>
-            </label>
-          </div>
-        }
       </header>
 
       <aside class="area-categorias">
@@ -116,11 +104,12 @@
 
       <main class="area-main">
         @if (mostrarCarruselDestacados()) {
-          <section class="slot-destacados" aria-label="Productos destacados">
-            <p class="slot-placeholder">
-              Carrusel de destacados ({{ destacados().length }})
-            </p>
-          </section>
+          <app-destacados-carousel
+            [productos]="destacados()"
+            [whatsapp]="tienda()!.whatsapp"
+            [nombreTienda]="tienda()!.nombre"
+            (verDetalle)="onAbrirDetalle($event)"
+          />
         }
 
         <section class="slot-productos" aria-label="Catálogo de productos">
@@ -145,3 +134,12 @@
     }
   }
 </div>
+
+@if (mostrarFiltros()) {
+  <app-filtros-modal
+    modo="vitrina"
+    [filtrosActuales]="filtrosModal()"
+    (cerrar)="mostrarFiltros.set(false)"
+    (aplicar)="onAplicarFiltros($event)"
+  />
+}

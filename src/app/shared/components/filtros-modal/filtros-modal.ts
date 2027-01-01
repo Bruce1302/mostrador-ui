@@ -26,6 +26,7 @@ export class FiltrosModal {
   protected readonly disponible = signal<boolean | null>(null);
   protected readonly destacado = signal<boolean | null>(null);
   protected readonly orden = signal<OrdenProducto>('recientes');
+  readonly modo = input<'dashboard' | 'vitrina'>('dashboard');
 
   constructor() {
     // Carga los filtros activos cada vez que se abre el modal
@@ -37,15 +38,13 @@ export class FiltrosModal {
     });
   }
 
-  protected limpiar(): void
-  {
+  protected limpiar(): void {
     this.disponible.set(null);
     this.destacado.set(null);
     this.orden.set('recientes');
   }
 
-  protected onAplicar(): void
-  {
+  protected onAplicar(): void {
     this.aplicar.emit({
       disponible: this.disponible(),
       destacado: this.destacado(),

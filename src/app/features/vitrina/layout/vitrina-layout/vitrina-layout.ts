@@ -9,9 +9,18 @@ import { ProductoDetalleModal } from '../../../../shared/components/producto-det
 import { CategoriasPanel } from '../../../../shared/components/categorias-panel/categorias-panel';
 import { BuscadorToolbar } from '../../../../shared/components/buscador-toolbar/buscador-toolbar';
 import { NgIcon } from '@ng-icons/core';
+import { DestacadosCarousel } from '../../components/destacados-carousel/destacados-carousel';
+import { FiltrosModal, FiltrosProductos } from '../../../../shared/components/filtros-modal/filtros-modal';
 
 @Component({
-  imports: [ProductoDetalleModal, CategoriasPanel, BuscadorToolbar, NgIcon],
+  imports: [
+    ProductoDetalleModal,
+    CategoriasPanel,
+    BuscadorToolbar,
+    NgIcon,
+    DestacadosCarousel,
+    FiltrosModal,
+  ],
   selector: 'app-vitrina-layout',
   styleUrl: './vitrina-layout.css',
   templateUrl: './vitrina-layout.html',
@@ -66,6 +75,12 @@ export class VitrinaLayout {
 
   private readonly buscar$ = new Subject<string>();
   private slugCargado = '';
+
+  readonly filtrosModal = computed<FiltrosProductos>(() => ({
+    disponible: this.soloDisponibles() ? true : null,
+    destacado: null,
+    orden: 'recientes',
+  }));
 
   constructor() {
     this.buscar$
@@ -171,7 +186,14 @@ export class VitrinaLayout {
   }
 
   onToggleFiltros(): void {
-    this.mostrarFiltros.update((v) => !v);
+    this.mostrarFiltros.set(true);
+  }
+
+  onAplicarFiltros(filtros: FiltrosProductos): void {
+    this.soloDisponibles.set(filtros.disponible === true);
+    this.mostrarFiltros.set(false);
+    this.paginaActual.set(0);
+    this.cargarProductos(false);
   }
 
   onToggleSoloDisponibles(): void {

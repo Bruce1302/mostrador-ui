@@ -1,0 +1,100 @@
+<section class="carousel-wrapper" aria-label="Productos destacados">
+  @if (productos().length > 1) {
+    <button
+      type="button"
+      class="nav-btn nav-prev"
+      aria-label="Anterior"
+      (click)="desplazar(-1)"
+    >
+      <ng-icon name="lucideChevronLeft" class="size-5" />
+    </button>
+  }
+
+  <div #track class="carousel-track">
+    @for (producto of productos(); track producto.id; let i = $index) {
+      @let tema = obtenerTema(i);
+      @let waUrl = obtenerWhatsappUrl(producto);
+
+      <article
+        class="destacado-card"
+        [style.--accent]="tema.acento"
+        [style.--accent-soft]="tema.fondoSuave"
+        [style.--badge-bg]="tema.badgeBg"
+        (click)="verDetalle.emit(producto)"
+      >
+        <!-- Rayitas decorativas estilo doodle -->
+        <svg
+          class="doodle-rays"
+          [class.doodle-right]="i % 2 === 1"
+          viewBox="0 0 36 36"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M8 22L2 14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M16 14L15 4" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M23 20L32 14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+        </svg>
+
+        <!-- Imagen izquierda -->
+        <div class="card-media">
+          @if (producto.imagenes.length > 0) {
+            <img
+              [src]="producto.imagenes[0]"
+              [alt]="producto.nombre"
+              class="media-img"
+              loading="lazy"
+            />
+          } @else {
+            <div class="media-placeholder">
+              <ng-icon name="lucideImage" class="size-8 opacity-40" />
+            </div>
+          }
+        </div>
+
+        <!-- Contenido derecha -->
+        <div class="card-content">
+          <span class="badge-destacado">
+            <ng-icon name="lucideStar" class="badge-star" />
+            Producto destacado
+          </span>
+
+          <h3 class="card-title">{{ producto.nombre }}</h3>
+
+          @if (producto.descripcionCorta) {
+            <p class="card-desc">{{ producto.descripcionCorta }}</p>
+          }
+
+          <div class="card-footer">
+            <span class="card-price">
+              {{ producto.precio | currency:'S/ ':'symbol':'1.2-2' }}
+            </span>
+
+            @if (waUrl) {
+              <a
+                [href]="waUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contactar-btn"
+                (click)="$event.stopPropagation()"
+              >
+                <ng-icon name="lucideMessageCircle" class="size-4 shrink-0" />
+                <span>Comprar</span>
+              </a>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (productos().length > 1) {
+    <button
+      type="button"
+      class="nav-btn nav-next"
+      aria-label="Siguiente"
+      (click)="desplazar(1)"
+    >
+      <ng-icon name="lucideChevronRight" class="size-5" />
+    </button>
+  }
+</section>

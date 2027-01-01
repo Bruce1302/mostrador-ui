@@ -1,3 +1,8 @@
+*
+{
+  font-family: Poppins, 'sans-serif';
+}
+
 :host
 {
   display: block;
@@ -38,16 +43,17 @@
 .vitrina-shell
 {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
+  grid-template-columns: 250px minmax(0, 1fr);
   grid-template-rows: auto auto 1fr;
   grid-template-areas:
     'logo search'
     'info main'
     'categorias main';
-  gap: 1rem 1.25rem;
-  max-width: 1360px;
+  gap: 1.15rem 1.5rem;
+  width: 100%;
+  max-width: 1980px;
   margin-inline: auto;
-  padding: 1.25rem;
+  padding: 1.25rem clamp(1rem, 2.5vw, 2.5rem);
   align-items: start;
 }
 
@@ -112,7 +118,7 @@
   gap: 0.4rem;
   margin: 0;
   font-size: 0.78rem;
-  color: #334155;
+  color: #252f3d;
   min-width: 0;
 }
 
@@ -131,19 +137,18 @@
   gap: 0.4rem;
   height: 2.35rem;
   padding-inline: 0.9rem;
-  border-radius: 9999px;
+  border-radius: 15px;
   font-size: 0.82rem;
   font-weight: 600;
   color: #ffffff;
   background-color: #16a34a;
   text-decoration: none;
-  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
 .whatsapp-btn:hover
 {
-  background-color: #15803d;
-  box-shadow: 0 6px 16px -4px rgba(22, 163, 74, 0.45);
+  box-shadow: 0 0 8px rgb(66 190 112);
   transform: translateY(-1px);
 }
 

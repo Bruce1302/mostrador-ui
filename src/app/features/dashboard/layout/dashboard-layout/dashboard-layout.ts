@@ -12,7 +12,7 @@ import { ProductosGrid } from '../../components/productos-grid/productos-grid';
 import { ProductoService } from '../../../../core/services/producto-service';
 import { Producto } from '../../../../core/models/producto.model';
 import { CategoriaFormModal } from '../../components/categoria-form-modal/categoria-form-modal';
-import { FiltrosModal, FiltrosProductos } from '../../components/filtros-modal/filtros-modal';
+import { FiltrosModal, FiltrosProductos } from '../../../../shared/components/filtros-modal/filtros-modal';
 import {
   GuardarPerfilPayload,
   TiendaPerfilModal,

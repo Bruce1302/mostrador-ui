@@ -44,40 +44,43 @@
         >
           Disponibles
         </button>
-        <button
-          type="button"
-          class="chip-btn text-sm font-medium"
-          [class.is-active]="disponible() === false"
-          (click)="disponible.set(false)"
-        >
-          Agotados
-        </button>
+        @if (modo() === 'dashboard') {
+          <button
+            type="button"
+            class="chip-btn rounded-xl border text-sm font-medium transition-colors"
+            [class]="disponible() === false ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
+            (click)="disponible.set(false)"
+          >
+            Agotados
+          </button>
+        }
       </div>
     </div>
 
     <!-- Sección: Destacados -->
-    <div class="filter-section">
-      <span class="filter-label text-sm font-medium text-slate-700">Destacados</span>
-      <div class="chips-group">
-        <button
-          type="button"
-          class="chip-btn text-sm font-medium"
-          [class.is-active]="destacado() === null"
-          (click)="destacado.set(null)"
-        >
-          Todos
-        </button>
-        <button
-          type="button"
-          class="chip-btn text-sm font-medium"
-          [class.is-active]="destacado() === true"
-          (click)="destacado.set(true)"
-        >
-          Solo destacados
-        </button>
+    @if (modo() === 'dashboard') {
+      <div class="filter-section">
+        <span class="filter-label text-sm font-medium text-slate-700">Destacados</span>
+        <div class="chips-group">
+          <button
+            type="button"
+            class="chip-btn text-sm font-medium"
+            [class.is-active]="destacado() === null"
+            (click)="destacado.set(null)"
+          >
+            Todos
+          </button>
+          <button
+            type="button"
+            class="chip-btn text-sm font-medium"
+            [class.is-active]="destacado() === true"
+            (click)="destacado.set(true)"
+          >
+            Solo destacados
+          </button>
+        </div>
       </div>
-    </div>
-
+    }
     <!-- Sección: Ordenar por -->
     <div class="filter-section">
       <span class="filter-label text-sm font-medium text-slate-700">Ordenar por</span>
