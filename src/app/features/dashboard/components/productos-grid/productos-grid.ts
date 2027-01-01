@@ -7,6 +7,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmSwitch } from '@spartan-ng/helm/switch';
 import { CurrencyPipe } from '@angular/common';
 import { HlmLabel } from '@spartan-ng/helm/label';
+import { toast } from '@spartan-ng/brain/sonner';
 
 @Component({
   imports: [
@@ -37,6 +38,8 @@ export class ProductosGrid {
   readonly eliminarProducto = output<Producto>();
   readonly cambiarPagina = output<number>();
   readonly verDetalle = output<Producto>();
+
+  readonly slugTienda = input.required<string>();
 
   readonly paginas = computed<(number | 'ellipsis')[]>(() => {
     const info = this.paginacion();
@@ -69,5 +72,14 @@ export class ProductosGrid {
     if (!info || pagina < 0 || pagina >= info.totalPages || pagina === info.number) return;
 
     this.cambiarPagina.emit(pagina);
+  }
+
+  copiarLinkProducto(evento: Event, producto: Producto): void {
+    evento.stopPropagation(); // para no abrir el modal de detalle por accidente
+    const url = `${window.location.origin}/${this.slugTienda()}/producto/${producto.id}`;
+
+    navigator.clipboard.writeText(url).then(() => {
+      toast.success('Enlace del producto copiado');
+    });
   }
 }

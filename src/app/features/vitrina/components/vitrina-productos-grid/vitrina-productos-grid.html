@@ -24,6 +24,16 @@
               </div>
             }
 
+            <button
+              type="button"
+              class="btn-copy-link"
+              (click)="copiarLinkProducto($event, producto)"
+              aria-label="Copiar enlace del producto"
+              title="Copiar enlace"
+            >
+              <ng-icon name="lucideLink2" class="size-4" />
+            </button>
+
             <!-- Badges sobre la foto -->
             <div class="media-badges">
               @if (!producto.disponible) {

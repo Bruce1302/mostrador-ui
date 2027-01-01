@@ -15,6 +15,7 @@ import {
   lucideEyeOff,
   lucideImagePlus,
   lucideLink,
+  lucideLink2,
   lucideLoader2,
   lucideLoaderCircle,
   lucideLock,
@@ -73,6 +74,7 @@ export const appConfig: ApplicationConfig = {
       lucideChevronDown,
       lucideClock,
       lucideMapPin,
+      lucideLink2,
     }),
   ],
 };

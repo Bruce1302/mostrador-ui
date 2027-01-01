@@ -128,6 +128,32 @@
   flex: 1;
 }
 
+.btn-copy-link
+{
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 5;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-copy-link:hover {
+  background: #ffffff;
+  color: var(--color-primario, #0f172a);
+  transform: scale(1.06);
+}
+
 .card-title
 {
   margin: 0;

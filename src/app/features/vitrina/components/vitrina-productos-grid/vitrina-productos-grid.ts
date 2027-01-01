@@ -3,6 +3,7 @@ import { Producto } from '../../../../core/models/producto.model';
 import { PageResponse } from '../../../../core/models/page.model';
 import { NgIcon } from '@ng-icons/core';
 import { CurrencyPipe } from '@angular/common';
+import { toast } from '@spartan-ng/brain/sonner';
 
 @Component({
   imports: [NgIcon, CurrencyPipe],
@@ -19,6 +20,7 @@ export class VitrinaProductosGrid {
 
   readonly verDetalle = output<Producto>();
   readonly cambiarPagina = output<number>();
+  readonly slugTienda = input.required<string>();
 
   obtenerWhatsappUrl(producto: Producto): string | null {
     const numero = this.whatsapp()?.replace(/\D/g, '');
@@ -44,5 +46,14 @@ export class VitrinaProductosGrid {
     const info = this.paginacion();
     if (!info || info.number >= info.totalPages - 1) return;
     this.cambiarPagina.emit(info.number + 1);
+  }
+
+  copiarLinkProducto(evento: Event, producto: Producto): void {
+    evento.stopPropagation(); // para no abrir el modal de detalle por accidente
+    const url = `${window.location.origin}/${this.slugTienda()}/producto/${producto.id}`;
+
+    navigator.clipboard.writeText(url).then(() => {
+      toast.success('Enlace del producto copiado');
+    });
   }
 }

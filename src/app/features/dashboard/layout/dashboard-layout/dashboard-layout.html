@@ -51,6 +51,7 @@
       (toggleDestacado)="onToggleDestacado($event)"
       (editarProducto)="onEditarProducto($event)"
       (eliminarProducto)="pedirEliminarProducto($event)"
+      [slugTienda]="tienda()!.slug"
       (cambiarPagina)="onCambiarPagina($event)"
       (verDetalle)="productoDetalle.set($event)"
     />
