@@ -103,6 +103,7 @@
       </aside>
 
       <main class="area-main">
+        <!--
         @if (mostrarCarruselDestacados()) {
           <app-destacados-carousel
             [productos]="destacados()"
@@ -110,7 +111,14 @@
             [nombreTienda]="tienda()!.nombre"
             (verDetalle)="onAbrirDetalle($event)"
           />
-        }
+        -->
+
+        <app-destacados-carousel
+          [productos]="destacados()"
+          [whatsapp]="tienda()!.whatsapp"
+          [nombreTienda]="tienda()!.nombre"
+          (verDetalle)="onAbrirDetalle($event)"
+        />
 
         <app-vitrina-productos-grid
           [productos]="productos()"

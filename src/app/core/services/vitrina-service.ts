@@ -11,6 +11,7 @@ export interface FiltrosVitrinaParams {
   categoriaId?: string | null;
   buscar?: string;
   soloDisponibles?: boolean;
+  sort?: string;
   page?: number;
   size?: number;
 }
@@ -57,6 +58,9 @@ export class VitrinaService {
 
     if (filtros.buscar?.trim())
       params = params.set('buscar', filtros.buscar.trim());
+
+    if (filtros.sort)
+      params = params.set('sort', filtros.sort);
 
     return this.http
       .get<PageResponse<Producto>>(`${this.apiUrl}/${slug}/productos`, { params })

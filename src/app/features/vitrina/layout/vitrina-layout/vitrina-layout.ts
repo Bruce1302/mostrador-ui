@@ -78,10 +78,12 @@ export class VitrinaLayout {
   private readonly buscar$ = new Subject<string>();
   private slugCargado = '';
 
+  readonly ordenActual = signal<FiltrosProductos['orden']>('recientes');
+
   readonly filtrosModal = computed<FiltrosProductos>(() => ({
     disponible: this.soloDisponibles() ? true : null,
     destacado: null,
-    orden: 'recientes',
+    orden: this.ordenActual(),
   }));
 
   constructor() {
@@ -153,12 +155,19 @@ export class VitrinaLayout {
     const slug = this.slug();
     if (!slug) return;
 
+    const sortMap = {
+      recientes: 'fechaCreacion,desc',
+      precio_asc: 'precio,asc',
+      precio_desc: 'precio,desc',
+    };
+
     this.cargandoProductos.set(true);
     this.vitrinaService
       .listarProductos(slug, {
         categoriaId: this.categoriaActivaId(),
         buscar: this.terminoBusqueda(),
         soloDisponibles: this.soloDisponibles(),
+        sort: sortMap[this.ordenActual()],
         page: this.paginaActual(),
         size: 20,
       })
@@ -193,6 +202,7 @@ export class VitrinaLayout {
 
   onAplicarFiltros(filtros: FiltrosProductos): void {
     this.soloDisponibles.set(filtros.disponible === true);
+    this.ordenActual.set(filtros.orden);
     this.mostrarFiltros.set(false);
     this.paginaActual.set(0);
     this.cargarProductos(false);
