@@ -1,0 +1,121 @@
+<section class="grid-wrapper">
+  <div class="productos-grid">
+    @if (cargando()) {
+      <div class="estado-box glass-card">
+        <p class="text-sm font-medium text-slate-600">Cargando productos...</p>
+      </div>
+    } @else {
+      @for (producto of productos(); track producto.id) {
+        @let waUrl = obtenerWhatsappUrl(producto);
+
+        <article class="producto-card glass-card" [class.is-agotado]="!producto.disponible">
+          <!-- Imagen -->
+          <div class="card-media" (click)="verDetalle.emit(producto)">
+            @if (producto.imagenes.length > 0) {
+              <img
+                [src]="producto.imagenes[0]"
+                [alt]="producto.nombre"
+                class="card-img"
+                loading="lazy"
+              />
+            } @else {
+              <div class="card-img-placeholder">
+                <ng-icon name="lucideImage" class="size-8 text-slate-400" />
+              </div>
+            }
+
+            <!-- Badges sobre la foto -->
+            <div class="media-badges">
+              @if (!producto.disponible) {
+                <span class="badge badge-agotado">Agotado</span>
+              } @else if (producto.destacado) {
+                <span class="badge badge-destacado">
+                  <ng-icon name="lucideStar" class="size-3" />
+                  Destacado
+                </span>
+              }
+            </div>
+          </div>
+
+          <!-- Cuerpo -->
+          <div class="card-body">
+            <h3 class="card-title" (click)="verDetalle.emit(producto)">
+              {{ producto.nombre }}
+            </h3>
+
+            <p class="card-price">
+              {{ producto.precio | currency:'S/ ':'symbol':'1.2-2' }}
+            </p>
+
+            <!-- Botones -->
+            <div class="card-actions">
+              <button
+                type="button"
+                class="btn-action btn-detalles"
+                (click)="verDetalle.emit(producto)"
+              >
+                <ng-icon name="lucideEye" class="size-4 shrink-0" />
+                <span class="btn-label-full">Ver detalles</span>
+                <span class="btn-label-short">Detalles</span>
+              </button>
+
+              @if (waUrl) {
+                <a
+                  [href]="waUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-action btn-comprar"
+                  [class.btn-consultar]="!producto.disponible"
+                >
+                  <ng-icon name="lucideMessageCircle" class="size-4 shrink-0" />
+                  <span>{{ producto.disponible ? 'Comprar' : 'Consultar' }}</span>
+                </a>
+              }
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="estado-box glass-card">
+          <ng-icon name="lucidePackageOpen" class="size-9 text-slate-400" />
+          <p class="text-sm font-medium text-slate-700">
+            No encontramos productos con estos filtros.
+          </p>
+          <p class="text-xs text-slate-500">
+            Prueba cambiando la categoría o limpiando tu búsqueda.
+          </p>
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Paginación -->
+  @if (paginacion(); as info) {
+    @if (info.totalPages > 1) {
+      <nav class="paginacion-bar" aria-label="Paginación de productos">
+        <button
+          type="button"
+          class="page-btn"
+          [disabled]="info.number <= 0 || cargando()"
+          (click)="onPaginaAnterior()"
+        >
+          <ng-icon name="lucideChevronLeft" class="size-4" />
+          <span>Anterior</span>
+        </button>
+
+        <span class="page-info">
+          Página {{ info.number + 1 }} de {{ info.totalPages }}
+        </span>
+
+        <button
+          type="button"
+          class="page-btn"
+          [disabled]="info.number >= info.totalPages - 1 || cargando()"
+          (click)="onPaginaSiguiente()"
+        >
+          <span>Siguiente</span>
+          <ng-icon name="lucideChevronRight" class="size-4" />
+        </button>
+      </nav>
+    }
+  }
+</section>

@@ -112,15 +112,15 @@
           />
         }
 
-        <section class="slot-productos" aria-label="Catálogo de productos">
-          <p class="slot-placeholder">
-            @if (cargandoProductos()) {
-              Cargando productos...
-            } @else {
-              Grilla de productos ({{ productos().length }})
-            }
-          </p>
-        </section>
+        <app-vitrina-productos-grid
+          [productos]="productos()"
+          [paginacion]="paginacion()"
+          [cargando]="cargandoProductos()"
+          [whatsapp]="tienda()!.whatsapp"
+          [nombreTienda]="tienda()!.nombre"
+          (verDetalle)="onAbrirDetalle($event)"
+          (cambiarPagina)="onCambiarPagina($event)"
+        />
       </main>
     </div>
 

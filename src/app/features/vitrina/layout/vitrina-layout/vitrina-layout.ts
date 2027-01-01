@@ -11,6 +11,7 @@ import { BuscadorToolbar } from '../../../../shared/components/buscador-toolbar/
 import { NgIcon } from '@ng-icons/core';
 import { DestacadosCarousel } from '../../components/destacados-carousel/destacados-carousel';
 import { FiltrosModal, FiltrosProductos } from '../../../../shared/components/filtros-modal/filtros-modal';
+import { VitrinaProductosGrid } from '../../components/vitrina-productos-grid/vitrina-productos-grid';
 
 @Component({
   imports: [
@@ -20,6 +21,7 @@ import { FiltrosModal, FiltrosProductos } from '../../../../shared/components/fi
     NgIcon,
     DestacadosCarousel,
     FiltrosModal,
+    VitrinaProductosGrid,
   ],
   selector: 'app-vitrina-layout',
   styleUrl: './vitrina-layout.css',
@@ -221,6 +223,12 @@ export class VitrinaLayout {
         next: (producto) => this.productoSeleccionado.set(producto),
         error: () => this.productoSeleccionado.set(null),
       });
+  }
+
+  onCambiarPagina(pagina: number): void {
+    this.paginaActual.set(pagina);
+    this.cargarProductos(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   nombreCategoria(cat: Categoria): string {
