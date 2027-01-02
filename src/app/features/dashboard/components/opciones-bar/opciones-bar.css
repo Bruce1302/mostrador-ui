@@ -51,7 +51,7 @@
     border-color 0.2s ease,
     color 0.2s ease,
     box-shadow 0.2s ease,
-    transform 0.15s ease;
+    transform 0.2s ease;
 }
 
 .action-icon
@@ -74,7 +74,7 @@
 /* Hover: icono y texto iluminados en blanco tipo vidrio */
 .action-item:hover
 {
-  background: color-mix(in srgb, var(--color-primario) 75%, rgba(255, 255, 255, 0.28));
+  background: color-mix(in srgb, var(--color-primario) 90%, rgba(255, 255, 255, 0.28));
   border-color: rgba(255, 255, 255, 0.65);
   color: #ffffff;
   box-shadow:

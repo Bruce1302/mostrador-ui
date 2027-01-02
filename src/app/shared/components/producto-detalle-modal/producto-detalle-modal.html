@@ -71,7 +71,7 @@
       </div>
 
       <!-- Columna derecha / abajo en móvil: Detalles con scroll automático -->
-      <div class="details-col bg-white/30">
+      <div class="details-col bg-white/60">
         <div class="details-scroll">
           <!-- Badges de estado y categoría -->
           <div class="badges-row">
@@ -107,7 +107,7 @@
 
           <!-- Descripción corta -->
           @if (p.descripcionCorta?.trim()) {
-            <p class="mt-4 text-sm leading-relaxed text-slate-900">
+            <p class="mt-4 text-2xs leading-relaxed text-slate-900">
               {{ p.descripcionCorta }}
             </p>
           }
@@ -198,7 +198,7 @@
                   </span>
                   <div class="mt-1 flex flex-wrap gap-3.5">
                     @for (opcion of dividirOpciones(p.medidas); track opcion) {
-                      <span class="option-pill rounded-xl px-3.5 py-0.5 text-2xs font-medium text-slate-800">
+                      <span class="option-pill rounded-xl px-3.5 py-0.5 text-2xs text-slate-800">
                         {{ opcion }}
                       </span>
                     }
@@ -213,7 +213,7 @@
                   </span>
                   <div class="mt-1 flex flex-wrap gap-3.5">
                     @for (opcion of dividirOpciones(p.material); track opcion) {
-                      <span class="option-pill rounded-xl px-3.5 py-0.5 text-2xs font-medium text-slate-800">
+                      <span class="option-pill rounded-xl px-3.5 py-0.5 text-2xs text-slate-800">
                         {{ opcion }}
                       </span>
                     }
@@ -226,7 +226,7 @@
                   <span class="text-xs font-semibold uppercase tracking-wide text-gray-950">
                     Detalles adicionales
                   </span>
-                  <span class="text-sm whitespace-pre-line text-slate-800">{{ p.detallesExtra }}</span>
+                  <span class="text-md whitespace-pre-line text-slate-800">{{ p.detallesExtra }}</span>
                 </div>
               }
             </div>

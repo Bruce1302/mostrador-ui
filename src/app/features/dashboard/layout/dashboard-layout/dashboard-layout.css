@@ -2,7 +2,7 @@
 .dashboard-shell
 {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 270px 1fr;
   grid-template-rows: 72px 1fr auto;
   grid-template-areas:
     'logo       search'

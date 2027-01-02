@@ -28,6 +28,8 @@ interface ProductoFormModel {
 }
 
 const MAX_IMAGENES = 4;
+const MAX_MB = 5;
+const MAX_BYTES = MAX_MB * 1024 * 1024;
 
 @Component({
   imports: [HlmButton, NgIcon, FormField, HlmInput],
@@ -133,22 +135,37 @@ export class ProductoFormModal {
     this.errorImagenes.set('');
     const disponibles = MAX_IMAGENES - this.totalImagenes();
 
-    if (files.length > disponibles) {
-      this.errorImagenes.set(`Solo puedes subir hasta ${MAX_IMAGENES} fotos por producto.`);
+    const errores: string[] = [];
+
+    // Filtra primero los archivos que sí cumplen con el tamaño máximo
+    const archivosValidos = files.filter((file) => {
+      if (file.size > MAX_BYTES) {
+        errores.push(`"${file.name}" supera el límite de ${MAX_MB} MB.`);
+        return false;
+      }
+      return true;
+    });
+
+    if (archivosValidos.length > disponibles) {
+      errores.push(`Solo puedes subir hasta ${MAX_IMAGENES} fotos por producto.`);
     }
 
-    const aAgregar = files.slice(0, disponibles);
-    const nuevasUrls = aAgregar.map((file) => URL.createObjectURL(file));
+    if (errores.length > 0) {
+      this.errorImagenes.set(errores.join(' '));
+    }
 
-    this.nuevosArchivos.update((actual) => [...actual, ...aAgregar]);
-    this.previewsNuevos.update((actual) => [...actual, ...nuevasUrls]);
+    const aAgregar = archivosValidos.slice(0, disponibles);
+    if (aAgregar.length > 0) {
+      const nuevasUrls = aAgregar.map((file) => URL.createObjectURL(file));
+      this.nuevosArchivos.update((actual) => [...actual, ...aAgregar]);
+      this.previewsNuevos.update((actual) => [...actual, ...nuevasUrls]);
+    }
 
     // Permite volver a elegir el mismo archivo si el usuario lo borra
     inputEl.value = '';
   }
 
-  protected quitarImagenExistente(index: number): void
-  {
+  protected quitarImagenExistente(index: number): void {
     this.imagenesExistentes.update((actual) => actual.filter((_, i) => i !== index));
     this.errorImagenes.set('');
   }
@@ -164,10 +181,10 @@ export class ProductoFormModal {
     const m = this._model();
     const precioNumero = Number(m.precio);
 
-    if (!m.nombre.trim() || !m.precio.trim() || Number.isNaN(precioNumero) || precioNumero < 0)  return;
+    if (!m.nombre.trim() || !m.precio.trim() || Number.isNaN(precioNumero) || precioNumero < 0)
+      return;
 
-    if (this.totalImagenes() < 1)
-    {
+    if (this.totalImagenes() < 1) {
       this.errorImagenes.set('El producto debe tener al menos 1 imagen.');
       return;
     }
